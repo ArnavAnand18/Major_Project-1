@@ -1,0 +1,23 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "ts-mocha -p tsconfig.json -t 120000 tests/**/*.ts",
+    "grant:manufacturer": "ts-node -P tsconfig.json scripts/grant_demo_manufacturer.ts",
+    "grant:role": "ts-node -P tsconfig.json scripts/grant_demo_role.ts",
+    "inspect:localnet": "ts-node -P tsconfig.json scripts/inspect_localnet_state.ts",
+    "benchmark:setup": "ts-node -P tsconfig.json scripts/setup_local_benchmark.ts",
+    "benchmark:prepare": "ts-node -P tsconfig.json scripts/prepare_benchmark_condition.ts",
+    "benchmark:run": "ts-node -P tsconfig.json scripts/run_benchmark_condition.ts",
+    "benchmark:summarize": "python3 ../benchmark/runner/summarize_localnet_results.py",
+    "verify:setup": "ts-node -P tsconfig.json scripts/setup_demo_verification.ts"
+  },
+  "devDependencies": {
+    "@coral-xyz/anchor": "^0.31.1",
+    "@types/chai": "^4.3.20",
+    "@types/mocha": "^10.0.10",
+    "chai": "^4.5.0",
+    "mocha": "^11.0.1",
+    "ts-mocha": "^11.0.0",
+    "typescript": "^5.7.2"
+  }
+}

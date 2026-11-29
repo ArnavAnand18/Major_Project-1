@@ -1,0 +1,963 @@
+{
+  "data_kind": "synthetic_facility_inventory_and_demand",
+  "planning_month": "2020-03-01",
+  "seed": 20261126,
+  "district_forecast_method": "lag_1",
+  "method": "Fictional centre capacity multiplied by a real district forecast-to-recent-median ratio. District references supply a trend only and do not establish facility identity.",
+  "centres": [
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-01",
+      "hmis_reference_district_id": "01:002",
+      "district_forecast_to_recent_median_ratio": 1.544421052631579,
+      "synthetic_base_monthly_use": 221,
+      "synthetic_projected_doses": 341
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-02",
+      "hmis_reference_district_id": "05:050",
+      "district_forecast_to_recent_median_ratio": 2.0303456905990926,
+      "synthetic_base_monthly_use": 259,
+      "synthetic_projected_doses": 526
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-03",
+      "hmis_reference_district_id": "05:054",
+      "district_forecast_to_recent_median_ratio": 2.2214411247803163,
+      "synthetic_base_monthly_use": 183,
+      "synthetic_projected_doses": 407
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-04",
+      "hmis_reference_district_id": "07:077",
+      "district_forecast_to_recent_median_ratio": 2.101780104712042,
+      "synthetic_base_monthly_use": 260,
+      "synthetic_projected_doses": 546
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-05",
+      "hmis_reference_district_id": "07:085",
+      "district_forecast_to_recent_median_ratio": 2.349514563106796,
+      "synthetic_base_monthly_use": 204,
+      "synthetic_projected_doses": 479
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-06",
+      "hmis_reference_district_id": "08:092",
+      "district_forecast_to_recent_median_ratio": 2.265263157894737,
+      "synthetic_base_monthly_use": 239,
+      "synthetic_projected_doses": 541
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-07",
+      "hmis_reference_district_id": "08:097",
+      "district_forecast_to_recent_median_ratio": 2.6543929154043346,
+      "synthetic_base_monthly_use": 245,
+      "synthetic_projected_doses": 650
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-08",
+      "hmis_reference_district_id": "08:115",
+      "district_forecast_to_recent_median_ratio": 2.171315724512466,
+      "synthetic_base_monthly_use": 194,
+      "synthetic_projected_doses": 421
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-09",
+      "hmis_reference_district_id": "09:120",
+      "district_forecast_to_recent_median_ratio": 1.8475894245723172,
+      "synthetic_base_monthly_use": 226,
+      "synthetic_projected_doses": 418
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-10",
+      "hmis_reference_district_id": "11:225",
+      "district_forecast_to_recent_median_ratio": 2.3517915309446256,
+      "synthetic_base_monthly_use": 160,
+      "synthetic_projected_doses": 376
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-11",
+      "hmis_reference_district_id": "14:256",
+      "district_forecast_to_recent_median_ratio": 2.282051282051282,
+      "synthetic_base_monthly_use": 254,
+      "synthetic_projected_doses": 580
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-12",
+      "hmis_reference_district_id": "19:315",
+      "district_forecast_to_recent_median_ratio": 0.9894254494183997,
+      "synthetic_base_monthly_use": 234,
+      "synthetic_projected_doses": 232
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-13",
+      "hmis_reference_district_id": "22:637",
+      "district_forecast_to_recent_median_ratio": 1.7220338983050847,
+      "synthetic_base_monthly_use": 109,
+      "synthetic_projected_doses": 188
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-14",
+      "hmis_reference_district_id": "23:396",
+      "district_forecast_to_recent_median_ratio": 2.239730963247658,
+      "synthetic_base_monthly_use": 107,
+      "synthetic_projected_doses": 240
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-15",
+      "hmis_reference_district_id": "23:405",
+      "district_forecast_to_recent_median_ratio": 2.087074829931973,
+      "synthetic_base_monthly_use": 186,
+      "synthetic_projected_doses": 388
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-16",
+      "hmis_reference_district_id": "24:439",
+      "district_forecast_to_recent_median_ratio": 2.6024210776169,
+      "synthetic_base_monthly_use": 134,
+      "synthetic_projected_doses": 349
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-17",
+      "hmis_reference_district_id": "27:494",
+      "district_forecast_to_recent_median_ratio": 2.058449149240161,
+      "synthetic_base_monthly_use": 187,
+      "synthetic_projected_doses": 385
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-18",
+      "hmis_reference_district_id": "27:498",
+      "district_forecast_to_recent_median_ratio": 2.1075826312378485,
+      "synthetic_base_monthly_use": 186,
+      "synthetic_projected_doses": 392
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-19",
+      "hmis_reference_district_id": "27:499",
+      "district_forecast_to_recent_median_ratio": 2.0,
+      "synthetic_base_monthly_use": 246,
+      "synthetic_projected_doses": 492
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-20",
+      "hmis_reference_district_id": "29:635",
+      "district_forecast_to_recent_median_ratio": 2.0771023847946926,
+      "synthetic_base_monthly_use": 123,
+      "synthetic_projected_doses": 255
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-21",
+      "hmis_reference_district_id": "33:568",
+      "district_forecast_to_recent_median_ratio": 1.8773967809657104,
+      "synthetic_base_monthly_use": 234,
+      "synthetic_projected_doses": 439
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-22",
+      "hmis_reference_district_id": "36:512",
+      "district_forecast_to_recent_median_ratio": 1.2221483942414175,
+      "synthetic_base_monthly_use": 134,
+      "synthetic_projected_doses": 164
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-23",
+      "hmis_reference_district_id": "36:682",
+      "district_forecast_to_recent_median_ratio": 2.1244655581947742,
+      "synthetic_base_monthly_use": 253,
+      "synthetic_projected_doses": 537
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-24",
+      "hmis_reference_district_id": "36:683",
+      "district_forecast_to_recent_median_ratio": 2.0511440107671604,
+      "synthetic_base_monthly_use": 151,
+      "synthetic_projected_doses": 310
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-25",
+      "hmis_reference_district_id": "36:692",
+      "district_forecast_to_recent_median_ratio": 1.9111424541607898,
+      "synthetic_base_monthly_use": 121,
+      "synthetic_projected_doses": 231
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-26",
+      "hmis_reference_district_id": "36:693",
+      "district_forecast_to_recent_median_ratio": 1.5486344034499282,
+      "synthetic_base_monthly_use": 171,
+      "synthetic_projected_doses": 265
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-27",
+      "hmis_reference_district_id": "36:696",
+      "district_forecast_to_recent_median_ratio": 1.834974533106961,
+      "synthetic_base_monthly_use": 227,
+      "synthetic_projected_doses": 417
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-28",
+      "hmis_reference_district_id": "36:699",
+      "district_forecast_to_recent_median_ratio": 2.383378016085791,
+      "synthetic_base_monthly_use": 209,
+      "synthetic_projected_doses": 498
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-29",
+      "hmis_reference_district_id": "36:700",
+      "district_forecast_to_recent_median_ratio": 2.0622022975623424,
+      "synthetic_base_monthly_use": 201,
+      "synthetic_projected_doses": 415
+    },
+    {
+      "synthetic_centre_id": "SIM-HMIS-CENTRE-30",
+      "hmis_reference_district_id": "38:463",
+      "district_forecast_to_recent_median_ratio": 1.3401360544217686,
+      "synthetic_base_monthly_use": 126,
+      "synthetic_projected_doses": 169
+    }
+  ],
+  "inventory": [
+    {
+      "batch_id": "SIM-HMIS-CENTRE-01-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-01",
+      "quantity": 132,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-01-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-01",
+      "quantity": 266,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-01-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-01",
+      "quantity": 0,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-02-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-02",
+      "quantity": 21,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-02-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-02",
+      "quantity": 44,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-02-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-02",
+      "quantity": 15,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-03-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-03",
+      "quantity": 36,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-03-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-03",
+      "quantity": 74,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-03-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-03",
+      "quantity": 30,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-04-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-04",
+      "quantity": 95,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-04-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-04",
+      "quantity": 191,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-04-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-04",
+      "quantity": 0,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-05-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-05",
+      "quantity": 74,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-05-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-05",
+      "quantity": 150,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-05-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-05",
+      "quantity": 0,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-06-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-06",
+      "quantity": 47,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-06-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-06",
+      "quantity": 96,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-06-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-06",
+      "quantity": 30,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-07-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-07",
+      "quantity": 147,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-07-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-07",
+      "quantity": 294,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-07-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-07",
+      "quantity": 15,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-08-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-08",
+      "quantity": 71,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-08-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-08",
+      "quantity": 142,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-08-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-08",
+      "quantity": 0,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-09-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-09",
+      "quantity": 18,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-09-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-09",
+      "quantity": 38,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-09-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-09",
+      "quantity": 30,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-10-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-10",
+      "quantity": 13,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-10-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-10",
+      "quantity": 27,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-10-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-10",
+      "quantity": 15,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-11-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-11",
+      "quantity": 152,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-11-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-11",
+      "quantity": 305,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-11-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-11",
+      "quantity": 15,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-12-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-12",
+      "quantity": 85,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-12-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-12",
+      "quantity": 172,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-12-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-12",
+      "quantity": 15,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-13-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-13",
+      "quantity": 65,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-13-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-13",
+      "quantity": 131,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-13-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-13",
+      "quantity": 15,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-14-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-14",
+      "quantity": 21,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-14-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-14",
+      "quantity": 43,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-14-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-14",
+      "quantity": 15,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-15-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-15",
+      "quantity": 37,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-15-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-15",
+      "quantity": 75,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-15-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-15",
+      "quantity": 0,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-16-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-16",
+      "quantity": 26,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-16-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-16",
+      "quantity": 54,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-16-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-16",
+      "quantity": 30,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-17-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-17",
+      "quantity": 112,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-17-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-17",
+      "quantity": 225,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-17-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-17",
+      "quantity": 30,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-18-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-18",
+      "quantity": 111,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-18-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-18",
+      "quantity": 224,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-18-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-18",
+      "quantity": 30,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-19-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-19",
+      "quantity": 147,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-19-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-19",
+      "quantity": 296,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-19-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-19",
+      "quantity": 15,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-20-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-20",
+      "quantity": 73,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-20-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-20",
+      "quantity": 148,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-20-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-20",
+      "quantity": 30,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-21-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-21",
+      "quantity": 19,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-21-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-21",
+      "quantity": 39,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-21-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-21",
+      "quantity": 15,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-22-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-22",
+      "quantity": 107,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-22-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-22",
+      "quantity": 215,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-22-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-22",
+      "quantity": 30,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-23-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-23",
+      "quantity": 21,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-23-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-23",
+      "quantity": 42,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-23-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-23",
+      "quantity": 30,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-24-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-24",
+      "quantity": 120,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-24-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-24",
+      "quantity": 242,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-24-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-24",
+      "quantity": 30,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-25-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-25",
+      "quantity": 72,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-25-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-25",
+      "quantity": 146,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-25-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-25",
+      "quantity": 30,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-26-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-26",
+      "quantity": 136,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-26-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-26",
+      "quantity": 274,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-26-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-26",
+      "quantity": 30,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-27-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-27",
+      "quantity": 19,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-27-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-27",
+      "quantity": 38,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-27-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-27",
+      "quantity": 15,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-28-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-28",
+      "quantity": 167,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-28-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-28",
+      "quantity": 335,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-28-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-28",
+      "quantity": 15,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-29-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-29",
+      "quantity": 160,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-29-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-29",
+      "quantity": 322,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-29-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-29",
+      "quantity": 30,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-30-EARLY",
+      "centre_id": "SIM-HMIS-CENTRE-30",
+      "quantity": 46,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-03-15"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-30-REGULAR",
+      "centre_id": "SIM-HMIS-CENTRE-30",
+      "quantity": 93,
+      "available_on": "2020-03-01",
+      "expires_on": "2020-05-30"
+    },
+    {
+      "batch_id": "SIM-HMIS-CENTRE-30-INCOMING",
+      "centre_id": "SIM-HMIS-CENTRE-30",
+      "quantity": 15,
+      "available_on": "2020-03-09",
+      "expires_on": "2020-05-30"
+    }
+  ],
+  "proposals": [
+    {
+      "source_centre_actor_id": "SIM-HMIS-CENTRE-22",
+      "destination_centre_actor_id": "SIM-HMIS-CENTRE-02",
+      "batch_id": "SIM-HMIS-CENTRE-22-EARLY",
+      "expires_on": "2020-03-15",
+      "quantity": 28,
+      "remaining_shortage_before_proposal": 446,
+      "available_source_surplus_before_proposal": 28,
+      "status": "proposed"
+    },
+    {
+      "source_centre_actor_id": "SIM-HMIS-CENTRE-26",
+      "destination_centre_actor_id": "SIM-HMIS-CENTRE-23",
+      "batch_id": "SIM-HMIS-CENTRE-26-EARLY",
+      "expires_on": "2020-03-15",
+      "quantity": 8,
+      "remaining_shortage_before_proposal": 444,
+      "available_source_surplus_before_proposal": 8,
+      "status": "proposed"
+    },
+    {
+      "source_centre_actor_id": "SIM-HMIS-CENTRE-01",
+      "destination_centre_actor_id": "SIM-HMIS-CENTRE-23",
+      "batch_id": "SIM-HMIS-CENTRE-01-REGULAR",
+      "expires_on": "2020-05-30",
+      "quantity": 57,
+      "remaining_shortage_before_proposal": 436,
+      "available_source_surplus_before_proposal": 57,
+      "status": "proposed"
+    },
+    {
+      "source_centre_actor_id": "SIM-HMIS-CENTRE-12",
+      "destination_centre_actor_id": "SIM-HMIS-CENTRE-02",
+      "batch_id": "SIM-HMIS-CENTRE-12-REGULAR",
+      "expires_on": "2020-05-30",
+      "quantity": 40,
+      "remaining_shortage_before_proposal": 418,
+      "available_source_surplus_before_proposal": 40,
+      "status": "proposed"
+    },
+    {
+      "source_centre_actor_id": "SIM-HMIS-CENTRE-13",
+      "destination_centre_actor_id": "SIM-HMIS-CENTRE-23",
+      "batch_id": "SIM-HMIS-CENTRE-13-REGULAR",
+      "expires_on": "2020-05-30",
+      "quantity": 23,
+      "remaining_shortage_before_proposal": 379,
+      "available_source_surplus_before_proposal": 23,
+      "status": "proposed"
+    },
+    {
+      "source_centre_actor_id": "SIM-HMIS-CENTRE-22",
+      "destination_centre_actor_id": "SIM-HMIS-CENTRE-02",
+      "batch_id": "SIM-HMIS-CENTRE-22-REGULAR",
+      "expires_on": "2020-05-30",
+      "quantity": 160,
+      "remaining_shortage_before_proposal": 378,
+      "available_source_surplus_before_proposal": 160,
+      "status": "proposed"
+    },
+    {
+      "source_centre_actor_id": "SIM-HMIS-CENTRE-24",
+      "destination_centre_actor_id": "SIM-HMIS-CENTRE-06",
+      "batch_id": "SIM-HMIS-CENTRE-24-REGULAR",
+      "expires_on": "2020-05-30",
+      "quantity": 82,
+      "remaining_shortage_before_proposal": 368,
+      "available_source_surplus_before_proposal": 82,
+      "status": "proposed"
+    },
+    {
+      "source_centre_actor_id": "SIM-HMIS-CENTRE-25",
+      "destination_centre_actor_id": "SIM-HMIS-CENTRE-21",
+      "batch_id": "SIM-HMIS-CENTRE-25-REGULAR",
+      "expires_on": "2020-05-30",
+      "quantity": 17,
+      "remaining_shortage_before_proposal": 366,
+      "available_source_surplus_before_proposal": 17,
+      "status": "proposed"
+    },
+    {
+      "source_centre_actor_id": "SIM-HMIS-CENTRE-26",
+      "destination_centre_actor_id": "SIM-HMIS-CENTRE-23",
+      "batch_id": "SIM-HMIS-CENTRE-26-REGULAR",
+      "expires_on": "2020-05-30",
+      "quantity": 167,
+      "remaining_shortage_before_proposal": 356,
+      "available_source_surplus_before_proposal": 167,
+      "status": "proposed"
+    },
+    {
+      "source_centre_actor_id": "SIM-HMIS-CENTRE-28",
+      "destination_centre_actor_id": "SIM-HMIS-CENTRE-21",
+      "batch_id": "SIM-HMIS-CENTRE-28-REGULAR",
+      "expires_on": "2020-05-30",
+      "quantity": 19,
+      "remaining_shortage_before_proposal": 349,
+      "available_source_surplus_before_proposal": 19,
+      "status": "proposed"
+    },
+    {
+      "source_centre_actor_id": "SIM-HMIS-CENTRE-29",
+      "destination_centre_actor_id": "SIM-HMIS-CENTRE-27",
+      "batch_id": "SIM-HMIS-CENTRE-29-REGULAR",
+      "expires_on": "2020-05-30",
+      "quantity": 97,
+      "remaining_shortage_before_proposal": 345,
+      "available_source_surplus_before_proposal": 97,
+      "status": "proposed"
+    }
+  ]
+}

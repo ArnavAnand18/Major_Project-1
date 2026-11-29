@@ -1,0 +1,97 @@
+{
+  "status": "verified",
+  "portableLedgerSha256": "0ffc2a2688cb29f536e66e0c48c21f287950d59e17ebb340ca9e1224f1fab704",
+  "workers": 8,
+  "modeOrder": [
+    "stock",
+    "custom"
+  ],
+  "transactionsPerRun": 200,
+  "conflictPercent": 10,
+  "sharedBatchTransactions": 20,
+  "conflictPairs": 190,
+  "modes": {
+    "stock": {
+      "workers": 8,
+      "validatorVersion": {
+        "feature-set": 1620780344,
+        "solana-core": "3.1.10"
+      },
+      "confirmed": 200,
+      "finalized": 200,
+      "elapsedMs": 1282.1283329999999,
+      "tps": 155.99062500399484,
+      "firstTransactionSlot": 484,
+      "lastTransactionSlot": 486,
+      "scheduler": {
+        "availableSlots": [
+          484,
+          485,
+          486
+        ],
+        "missingSlots": [],
+        "slotScheduleTimeUs": {
+          "484": 6978,
+          "485": 10911,
+          "486": 7953
+        },
+        "totalScheduleTimeUs": 25842,
+        "definition": "Agave scheduler call time on the slots spanning the first through last workload transaction, including idle calls."
+      },
+      "signatureSlots": [
+        484,
+        485,
+        486
+      ],
+      "rawReport": "stock.json"
+    },
+    "custom": {
+      "workers": 8,
+      "validatorVersion": {
+        "feature-set": 1620780344,
+        "solana-core": "3.1.10"
+      },
+      "confirmed": 200,
+      "finalized": 200,
+      "elapsedMs": 2122.60375,
+      "tps": 94.22389836068083,
+      "firstTransactionSlot": 485,
+      "lastTransactionSlot": 488,
+      "scheduler": {
+        "availableSlots": [
+          485,
+          486,
+          487,
+          488
+        ],
+        "missingSlots": [],
+        "slotScheduleTimeUs": {
+          "485": 7310,
+          "486": 22424,
+          "487": 41096,
+          "488": 10515
+        },
+        "totalScheduleTimeUs": 81345,
+        "definition": "Agave scheduler call time on the slots spanning the first through last workload transaction, including idle calls."
+      },
+      "signatureSlots": [
+        485,
+        486,
+        487,
+        488
+      ],
+      "rawReport": "custom.json"
+    }
+  },
+  "failures": {},
+  "customSpeedup": 0.6040356486697057,
+  "matching": {
+    "signedBytes": true,
+    "validatorVersion": true,
+    "clientBatching": true,
+    "startingState": true,
+    "batchAndInventoryState": true,
+    "checkpointAndVialRecords": true,
+    "signedOutcomes": true
+  }
+}

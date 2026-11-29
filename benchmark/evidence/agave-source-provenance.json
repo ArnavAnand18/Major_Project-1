@@ -1,0 +1,8 @@
+{
+  "base_commit": "7bc9c805218ca06769956e2cb61601329f5a0f6c",
+  "local_branch": "cpp-scheduler-local",
+  "license": "Apache-2.0",
+  "integration_patch": "agave-project-integration.patch",
+  "base_description": "v3.1: blockstore: propagate errors in shred insertion (backport of #11146) (#11148)",
+  "scope": "Tracked Agave working tree, project-owned C++ and Rust scheduling code, build glue and tests."
+}

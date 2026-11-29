@@ -1,0 +1,1 @@
+{"compilerOptions":{"types":["mocha","chai","node"],"esModuleInterop":true,"target":"es2022","module":"commonjs"}}

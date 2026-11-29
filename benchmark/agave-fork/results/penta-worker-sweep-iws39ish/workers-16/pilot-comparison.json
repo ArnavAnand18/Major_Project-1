@@ -1,0 +1,97 @@
+{
+  "status": "verified",
+  "portableLedgerSha256": "e46df68fe61b36dac08315e8bdd89f5bd0467b0f91ee5e636202360126f43a50",
+  "workers": 16,
+  "modeOrder": [
+    "stock",
+    "custom"
+  ],
+  "transactionsPerRun": 200,
+  "sharedBatchTransactions": 180,
+  "conflictPairs": 16110,
+  "modes": {
+    "stock": {
+      "workers": 16,
+      "validatorVersion": {
+        "feature-set": 1620780344,
+        "solana-core": "3.1.10"
+      },
+      "confirmed": 200,
+      "finalized": 200,
+      "elapsedMs": 1944.470209,
+      "tps": 102.85577998279324,
+      "firstTransactionSlot": 334,
+      "lastTransactionSlot": 337,
+      "scheduler": {
+        "availableSlots": [
+          334,
+          335,
+          336,
+          337
+        ],
+        "missingSlots": [],
+        "slotScheduleTimeUs": {
+          "334": 178735,
+          "335": 338074,
+          "336": 183417,
+          "337": 179359
+        },
+        "totalScheduleTimeUs": 879585,
+        "definition": "Agave scheduler call time on the slots spanning the first through last workload transaction, including idle calls."
+      },
+      "signatureSlots": [
+        334,
+        335,
+        336,
+        337
+      ],
+      "rawReport": "stock.json"
+    },
+    "custom": {
+      "workers": 16,
+      "validatorVersion": {
+        "feature-set": 1620780344,
+        "solana-core": "3.1.10"
+      },
+      "confirmed": 200,
+      "finalized": 200,
+      "elapsedMs": 1913.074416,
+      "tps": 104.54376386370535,
+      "firstTransactionSlot": 334,
+      "lastTransactionSlot": 337,
+      "scheduler": {
+        "availableSlots": [
+          334,
+          335,
+          336,
+          337
+        ],
+        "missingSlots": [],
+        "slotScheduleTimeUs": {
+          "334": 164208,
+          "335": 394377,
+          "336": 402368,
+          "337": 320096
+        },
+        "totalScheduleTimeUs": 1281049,
+        "definition": "Agave scheduler call time on the slots spanning the first through last workload transaction, including idle calls."
+      },
+      "signatureSlots": [
+        334,
+        335,
+        336,
+        337
+      ],
+      "rawReport": "custom.json"
+    }
+  },
+  "failures": {},
+  "customSpeedup": 1.016411171848529,
+  "matching": {
+    "signedBytes": true,
+    "startingState": true,
+    "batchAndInventoryState": true,
+    "checkpointAndVialRecords": true,
+    "signedOutcomes": true
+  }
+}

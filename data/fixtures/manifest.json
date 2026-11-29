@@ -1,0 +1,22 @@
+{
+  "history_months": 24,
+  "history_start": "2024-11-01",
+  "known_scenarios": {
+    "long_transfer_duration_hours": 96,
+    "long_transfer_event_id": "known-long-transfer-001",
+    "near_expiry_surplus_batch_id": "PENTA-NEAR-EXPIRY-001",
+    "near_expiry_surplus_centre": "Simulated Vaccination Centre 01",
+    "near_expiry_surplus_usable_quantity": 850
+  },
+  "reference_date": "2026-10-21",
+  "row_counts": {
+    "actors": 13,
+    "batches": 30,
+    "custody_transfers": 60,
+    "demand_history": 240,
+    "inventory": 10,
+    "operational_checkpoints": 30
+  },
+  "seed": 20261021,
+  "vaccination_centre_count": 10
+}

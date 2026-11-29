@@ -1,0 +1,14 @@
+id,role,display_name,wallet_address,is_active
+b56fbfa9-f2c4-52f3-a757-b9fa87cf5c1a,manufacturer,Simulated Manufacturer,,True
+44a68946-d1af-53fd-8d92-db6dab40de02,distributor,Simulated Distributor North,,True
+49ada957-2045-5711-b359-171d3d09de7e,distributor,Simulated Distributor South,,True
+605b00ef-8a32-5bab-a43a-ee9c496aec8b,vaccination_centre,Simulated Vaccination Centre 01,,True
+6c325a52-da01-5735-a988-03f911d5d662,vaccination_centre,Simulated Vaccination Centre 02,,True
+f5c4b943-03dd-5c59-843d-e22fa483e735,vaccination_centre,Simulated Vaccination Centre 03,,True
+85c01de7-0f75-5b63-acdf-35543b77e8cd,vaccination_centre,Simulated Vaccination Centre 04,,True
+0773fa01-e466-5a72-94dd-67825c8fcfba,vaccination_centre,Simulated Vaccination Centre 05,,True
+b86de351-9292-5276-8010-b304bc36ad4c,vaccination_centre,Simulated Vaccination Centre 06,,True
+ce3f0e22-b70c-5cf5-ac10-c93088e8aac4,vaccination_centre,Simulated Vaccination Centre 07,,True
+420d7789-f2d7-5d34-99a4-a7864133c33e,vaccination_centre,Simulated Vaccination Centre 08,,True
+03fa9d8c-6802-508d-8ffd-5b05d34d645e,vaccination_centre,Simulated Vaccination Centre 09,,True
+77016bec-9bd5-51b8-a672-fdfa5140422e,vaccination_centre,Simulated Vaccination Centre 10,,True

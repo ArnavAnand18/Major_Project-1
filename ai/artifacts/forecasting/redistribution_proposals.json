@@ -1,0 +1,132 @@
+[
+  {
+    "source_centre_actor_id": "605b00ef-8a32-5bab-a43a-ee9c496aec8b",
+    "destination_centre_actor_id": "6c325a52-da01-5735-a988-03f911d5d662",
+    "batch_id": "DEMO-EARLY",
+    "expires_on": "2026-11-15",
+    "quantity": 17,
+    "remaining_shortage_before_proposal": 57,
+    "available_source_surplus_before_proposal": 95,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "605b00ef-8a32-5bab-a43a-ee9c496aec8b",
+    "destination_centre_actor_id": "f5c4b943-03dd-5c59-843d-e22fa483e735",
+    "batch_id": "DEMO-EARLY",
+    "expires_on": "2026-11-15",
+    "quantity": 8,
+    "remaining_shortage_before_proposal": 46,
+    "available_source_surplus_before_proposal": 78,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "605b00ef-8a32-5bab-a43a-ee9c496aec8b",
+    "destination_centre_actor_id": "6c325a52-da01-5735-a988-03f911d5d662",
+    "batch_id": "DEMO-RESERVE",
+    "expires_on": "2027-01-25",
+    "quantity": 40,
+    "remaining_shortage_before_proposal": 40,
+    "available_source_surplus_before_proposal": 135,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "605b00ef-8a32-5bab-a43a-ee9c496aec8b",
+    "destination_centre_actor_id": "f5c4b943-03dd-5c59-843d-e22fa483e735",
+    "batch_id": "DEMO-RESERVE",
+    "expires_on": "2027-01-25",
+    "quantity": 38,
+    "remaining_shortage_before_proposal": 38,
+    "available_source_surplus_before_proposal": 95,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "605b00ef-8a32-5bab-a43a-ee9c496aec8b",
+    "destination_centre_actor_id": "420d7789-f2d7-5d34-99a4-a7864133c33e",
+    "batch_id": "DEMO-RESERVE",
+    "expires_on": "2027-01-25",
+    "quantity": 11,
+    "remaining_shortage_before_proposal": 11,
+    "available_source_surplus_before_proposal": 57,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "605b00ef-8a32-5bab-a43a-ee9c496aec8b",
+    "destination_centre_actor_id": "0773fa01-e466-5a72-94dd-67825c8fcfba",
+    "batch_id": "DEMO-RESERVE",
+    "expires_on": "2027-01-25",
+    "quantity": 7,
+    "remaining_shortage_before_proposal": 7,
+    "available_source_surplus_before_proposal": 46,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "605b00ef-8a32-5bab-a43a-ee9c496aec8b",
+    "destination_centre_actor_id": "4c5a3b22-caa9-5b87-99cb-0b235cc70eb7",
+    "batch_id": "DEMO-RESERVE",
+    "expires_on": "2027-01-25",
+    "quantity": 5,
+    "remaining_shortage_before_proposal": 5,
+    "available_source_surplus_before_proposal": 39,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "605b00ef-8a32-5bab-a43a-ee9c496aec8b",
+    "destination_centre_actor_id": "66017609-17c4-53d7-8291-f26a51e631e4",
+    "batch_id": "DEMO-RESERVE",
+    "expires_on": "2027-01-25",
+    "quantity": 5,
+    "remaining_shortage_before_proposal": 5,
+    "available_source_surplus_before_proposal": 34,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "605b00ef-8a32-5bab-a43a-ee9c496aec8b",
+    "destination_centre_actor_id": "2e1a59ef-225d-54c4-8354-544d89dfd541",
+    "batch_id": "DEMO-RESERVE",
+    "expires_on": "2027-01-25",
+    "quantity": 3,
+    "remaining_shortage_before_proposal": 3,
+    "available_source_surplus_before_proposal": 29,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "605b00ef-8a32-5bab-a43a-ee9c496aec8b",
+    "destination_centre_actor_id": "85c01de7-0f75-5b63-acdf-35543b77e8cd",
+    "batch_id": "DEMO-RESERVE",
+    "expires_on": "2027-01-25",
+    "quantity": 3,
+    "remaining_shortage_before_proposal": 3,
+    "available_source_surplus_before_proposal": 26,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "605b00ef-8a32-5bab-a43a-ee9c496aec8b",
+    "destination_centre_actor_id": "adc47cb9-7507-5e10-bb58-57a995d57a7d",
+    "batch_id": "DEMO-RESERVE",
+    "expires_on": "2027-01-25",
+    "quantity": 3,
+    "remaining_shortage_before_proposal": 3,
+    "available_source_surplus_before_proposal": 23,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "605b00ef-8a32-5bab-a43a-ee9c496aec8b",
+    "destination_centre_actor_id": "699bd56d-9339-5484-ab82-978b8b15a0a0",
+    "batch_id": "DEMO-RESERVE",
+    "expires_on": "2027-01-25",
+    "quantity": 2,
+    "remaining_shortage_before_proposal": 2,
+    "available_source_surplus_before_proposal": 20,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "605b00ef-8a32-5bab-a43a-ee9c496aec8b",
+    "destination_centre_actor_id": "961a3948-c248-51cf-b7cf-c080229f8f93",
+    "batch_id": "DEMO-RESERVE",
+    "expires_on": "2027-01-25",
+    "quantity": 2,
+    "remaining_shortage_before_proposal": 2,
+    "available_source_surplus_before_proposal": 18,
+    "status": "proposed"
+  }
+]

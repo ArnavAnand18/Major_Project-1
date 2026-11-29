@@ -1,0 +1,1707 @@
+diff --git a/core/src/banking_stage.rs b/core/src/banking_stage.rs
+index 050326c..e08bcc6 100644
+--- a/core/src/banking_stage.rs
++++ b/core/src/banking_stage.rs
+@@ -483,7 +483,20 @@ impl BankingStage {
+         context: &BankingStageContext,
+     ) {
+         assert!(num_workers <= BankingStage::max_num_workers());
+-        let num_workers = num_workers.get();
++        // Both benchmark modes use the same execution worker setup.
++        let num_workers = match std::env::var("AGAVE_BENCHMARK_EXECUTION_WORKERS") {
++            Ok(value) => {
++                let count: usize = value.parse().expect("benchmark worker count must be an integer");
++                assert!(
++                    matches!(count, 2 | 4 | 8 | 16 | 32),
++                    "benchmark worker count must be 2, 4, 8, 16, or 32"
++                );
++                info!("Banking Stage benchmark execution workers: {count}");
++                count
++            }
++            Err(std::env::VarError::NotPresent) => num_workers.get(),
++            Err(error) => panic!("invalid benchmark worker environment value: {error}"),
++        };
+ 
+         let exit = context.exit_signal.clone();
+ 
+@@ -557,11 +570,38 @@ impl BankingStage {
+         }
+ 
+         // Spawn the central scheduler thread
+-        if use_greedy_scheduler {
++        if matches!(
++            std::env::var("AGAVE_BENCHMARK_RUST_SCHEDULER").as_deref(),
++            Ok("1")
++        ) {
++            info!("Banking Stage using the native custom scheduler");
++            let scheduler = transaction_scheduler::native_scheduler::NativeScheduler::new(
++                work_senders,
++                finished_work_receiver,
++            );
++            spawn_scheduler!(scheduler);
++        } else if use_greedy_scheduler {
++            let conflict_priority = matches!(
++                std::env::var("AGAVE_BENCHMARK_CONFLICT_PRIORITY").as_deref(),
++                Ok("1")
++            );
++            let cpp_policy = matches!(
++                std::env::var("AGAVE_BENCHMARK_CPP_SCHEDULER").as_deref(),
++                Ok("1")
++            );
++            if cpp_policy {
++                info!("Banking Stage using C++ scheduling policy");
++            } else if conflict_priority {
++                info!("Banking Stage using experimental conflict-priority ordering");
++            }
+             let scheduler = GreedyScheduler::new(
+                 work_senders,
+                 finished_work_receiver,
+-                GreedySchedulerConfig::default(),
++                GreedySchedulerConfig {
++                    conflict_priority,
++                    cpp_policy,
++                    ..GreedySchedulerConfig::default()
++                },
+             );
+             spawn_scheduler!(scheduler);
+         } else {
+diff --git a/core/src/banking_stage/transaction_scheduler/greedy_scheduler.rs b/core/src/banking_stage/transaction_scheduler/greedy_scheduler.rs
+index 026c6f7..bcdefd5 100644
+--- a/core/src/banking_stage/transaction_scheduler/greedy_scheduler.rs
++++ b/core/src/banking_stage/transaction_scheduler/greedy_scheduler.rs
+@@ -1,3 +1,6 @@
++#[path = "../../../../cpp-scheduler/bridge.rs"]
++mod cpp_scheduler;
++
+ #[cfg(feature = "dev-context-only-utils")]
+ use qualifier_attr::qualifiers;
+ use {
+@@ -21,8 +24,9 @@ use {
+     },
+     crossbeam_channel::{Receiver, Sender},
+     solana_cost_model::block_cost_limits::MAX_BLOCK_UNITS,
++    solana_pubkey::Pubkey,
+     solana_runtime_transaction::transaction_with_meta::TransactionWithMeta,
+-    std::num::Saturating,
++    std::{collections::HashMap, num::Saturating},
+ };
+ 
+ #[cfg_attr(feature = "dev-context-only-utils", qualifiers(pub))]
+@@ -30,6 +34,8 @@ pub(crate) struct GreedySchedulerConfig {
+     pub target_scheduled_cus: u64,
+     pub max_scanned_transactions_per_scheduling_pass: usize,
+     pub target_transactions_per_batch: usize,
++    pub conflict_priority: bool,
++    pub cpp_policy: bool,
+ }
+ 
+ impl Default for GreedySchedulerConfig {
+@@ -38,6 +44,99 @@ impl Default for GreedySchedulerConfig {
+             target_scheduled_cus: MAX_BLOCK_UNITS / 4,
+             max_scanned_transactions_per_scheduling_pass: 100_000,
+             target_transactions_per_batch: TARGET_NUM_TRANSACTIONS_PER_BATCH,
++            conflict_priority: false,
++            cpp_policy: false,
++        }
++    }
++}
++
++const CONFLICT_LOOKAHEAD: usize = 64;
++
++/// Adapt the offline C++ score to the transactions currently in the leader's
++/// queue. Fee/cost priority remains primary. Stock order breaks score ties.
++fn conflict_lookahead<Tx: TransactionWithMeta>(
++    container: &mut impl StateContainer<Tx>,
++    limit: usize,
++) -> Vec<TransactionPriorityId> {
++    let mut candidates = Vec::with_capacity(limit);
++    for _ in 0..limit {
++        let Some(id) = container.pop() else {
++            break;
++        };
++        candidates.push(id);
++    }
++    let mut frequencies = HashMap::<Pubkey, usize>::new();
++    let writable_keys = |id: TransactionPriorityId| {
++        let tx = container
++            .get_transaction(id.id)
++            .expect("queued transaction must exist");
++        let keys = tx.account_keys();
++        (0..keys.len()).filter_map(move |index| {
++            tx.is_writable(index).then(|| keys[index])
++        })
++    };
++    for &id in &candidates {
++        for key in writable_keys(id) {
++            *frequencies.entry(key).or_default() += 1;
++        }
++    }
++    candidates.sort_by_cached_key(|&id| {
++        let score: usize = writable_keys(id).map(|key| frequencies[&key] - 1).sum();
++        (id.priority, score, id.id)
++    });
++    // The scheduler pops from the end, highest priority/score first.
++    candidates
++}
++
++// C++ provides the order to attempt, while the existing scheduling loop owns
++// eligibility, account locks, worker assignment, and requeueing.
++fn cpp_lookahead<Tx: TransactionWithMeta>(
++    container: &mut impl StateContainer<Tx>,
++    limit: usize,
++    workers: usize,
++) -> Vec<TransactionPriorityId> {
++    let mut candidates = Vec::with_capacity(limit);
++    for _ in 0..limit {
++        let Some(id) = container.pop() else {
++            break;
++        };
++        candidates.push(id);
++    }
++    reorder_cpp_groups(&mut candidates, |group| {
++        let mut ids = Vec::with_capacity(group.len());
++        let mut offsets = Vec::with_capacity(group.len() + 1);
++        let mut accounts = Vec::new();
++        let mut account_ids = HashMap::<Pubkey, u32>::new();
++        offsets.push(0);
++        for candidate in group {
++            let tx = container.get_transaction(candidate.id)?;
++            ids.push(candidate.id as u64);
++            let keys = tx.account_keys();
++            for index in 0..keys.len() {
++                let next_id = account_ids.len() as u32;
++                let dense_id = *account_ids.entry(keys[index]).or_insert(next_id);
++                accounts.push((dense_id << 1) | u32::from(tx.is_writable(index)));
++            }
++            offsets.push(accounts.len());
++        }
++        cpp_scheduler::rank(&ids, &offsets, &accounts, workers)
++    });
++    // Existing scheduling code pops from the end.
++    candidates.reverse();
++    candidates
++}
++
++fn reorder_cpp_groups(
++    candidates: &mut [TransactionPriorityId],
++    mut plan: impl FnMut(&[TransactionPriorityId]) -> Option<Vec<usize>>,
++) {
++    for group in candidates.chunk_by_mut(|a, b| a.priority == b.priority) {
++        if group.len() < 2 {
++            continue;
++        }
++        if let Some(order) = plan(group) {
++            let ranked: Vec<_> = order.into_iter().map(|index| group[index]).collect();
++            group.copy_from_slice(&ranked);
+         }
+     }
+ }
+@@ -123,13 +222,25 @@ impl<Tx: TransactionWithMeta> Scheduler<Tx> for GreedyScheduler<Tx> {
+         let mut num_sent: usize = 0;
+         let mut num_unschedulable_conflicts: usize = 0;
+         let mut num_unschedulable_threads: usize = 0;
++        let lookahead = CONFLICT_LOOKAHEAD.min(self.config.max_scanned_transactions_per_scheduling_pass);
++        let mut ranked = if self.config.cpp_policy && budget > 0 {
++            cpp_lookahead(
++                container,
++                lookahead.min(cpp_scheduler::MAX_JOBS),
++                schedulable_threads.num_threads() as usize,
++            )
++        } else if self.config.conflict_priority && budget > 0 {
++            conflict_lookahead(container, lookahead)
++        } else {
++            Vec::new()
++        };
+ 
+         while budget > 0
+             && num_scanned < self.config.max_scanned_transactions_per_scheduling_pass
+             && !schedulable_threads.is_empty()
+-            && !container.is_empty()
++            && (!ranked.is_empty() || !container.is_empty())
+         {
+-            let Some(id) = container.pop() else {
++            let Some(id) = ranked.pop().or_else(|| container.pop()) else {
+                 unreachable!("container is not empty")
+             };
+ 
+@@ -228,6 +339,9 @@ impl<Tx: TransactionWithMeta> Scheduler<Tx> for GreedyScheduler<Tx> {
+ 
+         // Push unschedulables back into the queue
+         container.push_ids_into_queue(self.unschedulables.drain(..));
++        if !ranked.is_empty() {
++            container.push_ids_into_queue(ranked.into_iter());
++        }
+ 
+         Ok(SchedulingSummary {
+             starting_queue_size,
+@@ -415,6 +529,62 @@ mod test {
+         PreLockFilterAction::AttemptToSchedule
+     }
+ 
++    include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../test/cpp_scheduler_hook.rs"));
++
++    #[test]
++    fn test_conflict_priority_orders_ties_and_keeps_stock_priority() {
++        for (conflict_priority, expected) in [
++            (false, vec![vec![3], vec![2], vec![1], vec![0]]),
++            (true, vec![vec![3], vec![1], vec![0], vec![2]]),
++        ] {
++            let (mut scheduler, receivers, _finished) = create_test_frame(
++                1,
++                GreedySchedulerConfig {
++                    conflict_priority,
++                    target_transactions_per_batch: 1,
++                    ..GreedySchedulerConfig::default()
++                },
++            );
++            let hot = Pubkey::new_unique();
++            let mut queue = create_container([
++                (Keypair::new(), [hot], 1, 1),
++                (Keypair::new(), [hot], 1, 1),
++                (Keypair::new(), [Pubkey::new_unique()], 1, 1),
++                (Keypair::new(), [Pubkey::new_unique()], 1, 2),
++            ]);
++            let summary = scheduler
++                .schedule(&mut queue, 20_000, test_pre_graph_filter, test_pre_lock_filter)
++                .unwrap();
++            assert_eq!(summary.num_scheduled, 4);
++            assert_eq!(collect_work(&receivers[0]).1, expected);
++        }
++    }
++
++    #[test]
++    fn test_conflict_priority_requeues_candidates_when_budget_runs_out() {
++        let (mut scheduler, receivers, _finished) = create_test_frame(
++            1,
++            GreedySchedulerConfig {
++                conflict_priority: true,
++                ..GreedySchedulerConfig::default()
++            },
++        );
++        let hot = Pubkey::new_unique();
++        let mut queue = create_container([
++            (Keypair::new(), [hot], 1, 1),
++            (Keypair::new(), [hot], 1, 1),
++            (Keypair::new(), [Pubkey::new_unique()], 1, 1),
++        ]);
++        let summary = scheduler
++            .schedule(&mut queue, 5_000, test_pre_graph_filter, test_pre_lock_filter)
++            .unwrap();
++        assert_eq!(summary.num_scheduled, 1);
++        assert_eq!(collect_work(&receivers[0]).1, vec![vec![1]]);
++        assert_eq!(queue.queue_size(), 2);
++        assert_eq!(queue.pop().unwrap().id, 2);
++        assert_eq!(queue.pop().unwrap().id, 0);
++    }
++
+     #[test]
+     fn test_schedule_disconnected_channel() {
+         let (mut scheduler, work_receivers, _finished_work_sender) =
+diff --git a/core/src/banking_stage/transaction_scheduler/mod.rs b/core/src/banking_stage/transaction_scheduler/mod.rs
+index 1a5dd01..b5cf35b 100644
+--- a/core/src/banking_stage/transaction_scheduler/mod.rs
++++ b/core/src/banking_stage/transaction_scheduler/mod.rs
+@@ -7,6 +7,9 @@ pub(crate) mod greedy_scheduler;
+ 
+ mod in_flight_tracker;
+ 
++#[path = "../../../../cpp-scheduler/native_scheduler.rs"]
++pub(crate) mod native_scheduler;
++
+ #[cfg(feature = "dev-context-only-utils")]
+ pub mod prio_graph_scheduler;
+ #[cfg(not(feature = "dev-context-only-utils"))]
+diff --git a/core/build.rs b/core/build.rs
+new file mode 100644
+index 0000000..2dc4ac9
+--- /dev/null
++++ b/core/build.rs
+@@ -0,0 +1,47 @@
++// SPDX-License-Identifier: Apache-2.0
++
++use std::{
++    env,
++    path::PathBuf,
++    process::{Command, Output},
++};
++
++fn run(command: &mut Command) {
++    let Output { status, stderr, .. } = command
++        .output()
++        .unwrap_or_else(|error| panic!("could not launch {command:?}: {error}"));
++    assert!(
++        status.success(),
++        "{command:?} failed: {}",
++        String::from_utf8_lossy(&stderr)
++    );
++}
++
++fn main() {
++    let source = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").unwrap()).join("../cpp-scheduler");
++    let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());
++    let object = out.join("planner.o");
++    let library = out.join("libpenta_cpp_scheduler.a");
++
++    println!("cargo:rerun-if-changed=../cpp-scheduler/planner.cpp");
++    println!("cargo:rerun-if-changed=../cpp-scheduler/planner.h");
++    println!("cargo:rerun-if-env-changed=CXX");
++    println!("cargo:rerun-if-env-changed=AR");
++    run(Command::new(env::var_os("CXX").unwrap_or_else(|| "c++".into()))
++        .args(["-std=c++20", "-O2", "-fPIC", "-c"])
++        .arg(source.join("planner.cpp"))
++        .arg("-o")
++        .arg(&object));
++    run(Command::new(env::var_os("AR").unwrap_or_else(|| "ar".into()))
++        .arg("rcs")
++        .arg(library)
++        .arg(object));
++
++    println!("cargo:rustc-link-search=native={}", out.display());
++    println!("cargo:rustc-link-lib=static=penta_cpp_scheduler");
++    match env::var("CARGO_CFG_TARGET_OS").as_deref() {
++        Ok("macos") => println!("cargo:rustc-link-lib=dylib=c++"),
++        Ok("linux") => println!("cargo:rustc-link-lib=dylib=stdc++"),
++        target => panic!("unsupported C++ scheduler build target {target:?}"),
++    }
++}
+diff --git a/cpp-scheduler/bridge.rs b/cpp-scheduler/bridge.rs
+new file mode 100644
+index 0000000..cc54924
+--- /dev/null
++++ b/cpp-scheduler/bridge.rs
+@@ -0,0 +1,64 @@
++// SPDX-License-Identifier: Apache-2.0
++
++pub const MAX_JOBS: usize = 64;
++const MAX_ACCOUNTS_PER_JOB: usize = 256;
++
++extern "C" {
++    fn penta_cpp_schedule(
++        ids: *const u64,
++        jobs: usize,
++        offsets: *const usize,
++        accounts: *const u32,
++        account_count: usize,
++        workers: usize,
++        order: *mut usize,
++    ) -> std::ffi::c_int;
++}
++
++/// Return a complete permutation of this equal-priority group.
++pub fn rank(
++    ids: &[u64],
++    offsets: &[usize],
++    accounts: &[u32],
++    workers: usize,
++) -> Option<Vec<usize>> {
++    if !(1..=MAX_JOBS).contains(&ids.len())
++        || !(1..=MAX_JOBS).contains(&workers)
++        || offsets.len() != ids.len() + 1
++        || offsets[0] != 0
++        || offsets.last().copied() != Some(accounts.len())
++        || offsets.windows(2).any(|pair| {
++            pair[1]
++                .checked_sub(pair[0])
++                .is_none_or(|len| len > MAX_ACCOUNTS_PER_JOB)
++        })
++    {
++        return None;
++    }
++
++    let mut order = vec![usize::MAX; ids.len()];
++    // SAFETY: The slices live for the call, offset ranges are checked, and
++    // order owns a writable buffer with room for exactly one index per job.
++    let status = unsafe {
++        penta_cpp_schedule(
++            ids.as_ptr(),
++            ids.len(),
++            offsets.as_ptr(),
++            accounts.as_ptr(),
++            accounts.len(),
++            workers,
++            order.as_mut_ptr(),
++        )
++    };
++    if status != 0 {
++        return None;
++    }
++
++    let mut seen = [false; MAX_JOBS];
++    for &index in &order {
++        if index >= ids.len() || std::mem::replace(&mut seen[index], true) {
++            return None;
++        }
++    }
++    Some(order)
++}
+diff --git a/cpp-scheduler/native_planner.rs b/cpp-scheduler/native_planner.rs
+new file mode 100644
+index 0000000..492f080
+--- /dev/null
++++ b/cpp-scheduler/native_planner.rs
+@@ -0,0 +1,173 @@
++// SPDX-License-Identifier: Apache-2.0
++
++use std::{cmp::Reverse, collections::HashSet};
++
++pub(super) const LOOKAHEAD: usize = 64;
++const GRAPH_SEARCH_LIMIT: usize = 800;
++
++pub(super) struct Job {
++    pub id: usize,
++    pub writes: Vec<usize>,
++    pub reads: Vec<usize>,
++}
++
++#[derive(Default)]
++struct Access {
++    writers: Vec<usize>,
++    readers: Vec<usize>,
++}
++
++#[derive(Default)]
++struct WaveLocks {
++    writes: HashSet<usize>,
++    reads: HashSet<usize>,
++}
++
++impl WaveLocks {
++    fn allows(&self, job: &Job) -> bool {
++        job.writes
++            .iter()
++            .all(|key| !self.writes.contains(key) && !self.reads.contains(key))
++            && job.reads.iter().all(|key| !self.writes.contains(key))
++    }
++
++    fn add(&mut self, job: &Job) {
++        self.writes.extend(&job.writes);
++        self.reads.extend(&job.reads);
++    }
++}
++
++type Waves = Vec<Vec<usize>>;
++
++fn account_access(jobs: &[Job], account_count: usize) -> Vec<Access> {
++    let mut accounts: Vec<_> = (0..account_count).map(|_| Access::default()).collect();
++    for (index, job) in jobs.iter().enumerate() {
++        for &key in &job.writes {
++            accounts[key].writers.push(index);
++        }
++        for &key in &job.reads {
++            accounts[key].readers.push(index);
++        }
++    }
++    accounts
++}
++
++fn first_fit(jobs: &[Job], order: impl IntoIterator<Item = usize>, workers: usize) -> Waves {
++    let mut waves = Waves::new();
++    let mut locks = Vec::<WaveLocks>::new();
++    for index in order {
++        let job = &jobs[index];
++        let wave = waves
++            .iter()
++            .zip(&locks)
++            .position(|(wave, locks)| wave.len() < workers && locks.allows(job))
++            .unwrap_or(waves.len());
++        if wave == waves.len() {
++            waves.push(Vec::new());
++            locks.push(WaveLocks::default());
++        }
++        waves[wave].push(index);
++        locks[wave].add(job);
++    }
++    waves
++}
++
++fn conflict_graph(accounts: &[Access], job_count: usize) -> Vec<Vec<usize>> {
++    let mut graph = vec![Vec::new(); job_count];
++    for access in accounts {
++        for (index, &writer) in access.writers.iter().enumerate() {
++            for &neighbor in access.writers[index + 1..].iter().chain(&access.readers) {
++                graph[writer].push(neighbor);
++                graph[neighbor].push(writer);
++            }
++        }
++    }
++    for neighbors in &mut graph {
++        neighbors.sort_unstable();
++        neighbors.dedup();
++    }
++    graph
++}
++
++fn pack_by_saturation(graph: &[Vec<usize>], workers: usize, incumbent: usize) -> Option<Waves> {
++    let size = graph.len();
++    let mut waves = Waves::new();
++    let mut placed = vec![false; size];
++    let mut saturation = vec![0; size];
++    let mut degree: Vec<_> = graph.iter().map(Vec::len).collect();
++    let mut blocked = vec![vec![false; incumbent]; size];
++
++    for _ in 0..size {
++        let chosen = (0..size)
++            .filter(|&job| !placed[job])
++            .max_by_key(|&job| (saturation[job], degree[job], Reverse(job)))
++            .expect("one unplaced job per iteration");
++        let wave = waves
++            .iter()
++            .enumerate()
++            .position(|(wave, jobs)| jobs.len() < workers && !blocked[chosen][wave])
++            .unwrap_or(waves.len());
++        if wave == waves.len() {
++            if wave + 1 == incumbent {
++                return None;
++            }
++            waves.push(Vec::new());
++        }
++        waves[wave].push(chosen);
++        placed[chosen] = true;
++
++        // A full wave can no longer distinguish jobs by their available choices.
++        let full = waves[wave].len() == workers;
++        if full {
++            for job in 0..size {
++                if !placed[job] && blocked[job][wave] {
++                    saturation[job] -= 1;
++                }
++            }
++        }
++        for &neighbor in &graph[chosen] {
++            if !placed[neighbor] {
++                degree[neighbor] -= 1;
++                if !std::mem::replace(&mut blocked[neighbor][wave], true) && !full {
++                    saturation[neighbor] += 1;
++                }
++            }
++        }
++    }
++    Some(waves)
++}
++
++/// Port of the adaptive policy in planner.cpp, preserving all tie breaks.
++/// Account IDs are dense and each job has one access per account.
++pub(super) fn plan(jobs: &[Job], account_count: usize, workers: usize) -> Waves {
++    assert!(workers > 0);
++    let accounts = account_access(jobs, account_count);
++    let lower_bound = accounts
++        .iter()
++        .map(|access| access.writers.len() + access.readers.len().div_ceil(workers))
++        .fold(jobs.len().div_ceil(workers), usize::max);
++    let mut best = first_fit(jobs, 0..jobs.len(), workers);
++    if best.len() == lower_bound {
++        return best;
++    }
++
++    let mut scores = vec![0; jobs.len()];
++    for access in &accounts {
++        for &writer in &access.writers {
++            scores[writer] += access.writers.len() - 1;
++        }
++    }
++    let mut order: Vec<_> = (0..jobs.len()).collect();
++    order.sort_unstable_by_key(|&index| (Reverse(scores[index]), jobs[index].id));
++    let legacy = first_fit(jobs, order, workers);
++    if legacy.len() < best.len() {
++        best = legacy;
++    }
++    if best.len() > lower_bound && jobs.len() <= GRAPH_SEARCH_LIMIT {
++        let graph = conflict_graph(&accounts, jobs.len());
++        if let Some(packed) = pack_by_saturation(&graph, workers, best.len()) {
++            return packed;
++        }
++    }
++    best
++}
+diff --git a/cpp-scheduler/native_scheduler.rs b/cpp-scheduler/native_scheduler.rs
+new file mode 100644
+index 0000000..82946aa
+--- /dev/null
++++ b/cpp-scheduler/native_scheduler.rs
+@@ -0,0 +1,178 @@
++// SPDX-License-Identifier: Apache-2.0
++
++#[path = "native_planner.rs"]
++mod native_planner;
++
++use {
++    super::{
++        scheduler::{PreLockFilterAction, Scheduler, SchedulingSummary},
++        scheduler_common::SchedulingCommon,
++        scheduler_error::SchedulerError,
++        transaction_priority_id::TransactionPriorityId,
++        transaction_state::TransactionState,
++        transaction_state_container::StateContainer,
++    },
++    crate::banking_stage::scheduler_messages::{ConsumeWork, FinishedConsumeWork},
++    agave_scheduling_utils::thread_aware_account_locks::ThreadSet,
++    crossbeam_channel::{Receiver, Sender},
++    native_planner::{Job, LOOKAHEAD},
++    solana_pubkey::Pubkey,
++    solana_runtime_transaction::transaction_with_meta::TransactionWithMeta,
++    std::collections::HashMap,
++};
++
++pub(crate) struct NativeScheduler<Tx: TransactionWithMeta> {
++    common: SchedulingCommon<Tx>,
++}
++
++impl<Tx: TransactionWithMeta> NativeScheduler<Tx> {
++    pub(crate) fn new(
++        consume_work_senders: Vec<Sender<ConsumeWork<Tx>>>,
++        finished_consume_work_receiver: Receiver<FinishedConsumeWork<Tx>>,
++    ) -> Self {
++        Self {
++            common: SchedulingCommon::new(consume_work_senders, finished_consume_work_receiver, 1),
++        }
++    }
++}
++
++fn plan_group<Tx: TransactionWithMeta>(
++    container: &impl StateContainer<Tx>,
++    group: &[TransactionPriorityId],
++    workers: usize,
++) -> Vec<Vec<usize>> {
++    let mut accounts = HashMap::<Pubkey, usize>::new();
++    let jobs: Vec<_> = group
++        .iter()
++        .map(|candidate| {
++            let tx = container
++                .get_transaction(candidate.id)
++                .expect("queued transaction must exist");
++            let mut job = Job {
++                id: candidate.id,
++                writes: Vec::new(),
++                reads: Vec::new(),
++            };
++            for (index, key) in tx.account_keys().iter().enumerate() {
++                let next_id = accounts.len();
++                let account_id = *accounts.entry(*key).or_insert(next_id);
++                if tx.is_writable(index) {
++                    job.writes.push(account_id);
++                } else {
++                    job.reads.push(account_id);
++                }
++            }
++            job
++        })
++        .collect();
++    native_planner::plan(&jobs, accounts.len(), workers)
++}
++
++impl<Tx: TransactionWithMeta> Scheduler<Tx> for NativeScheduler<Tx> {
++    fn schedule<S: StateContainer<Tx>>(
++        &mut self,
++        container: &mut S,
++        budget: u64,
++        _pre_graph_filter: impl Fn(&[&Tx], &mut [bool]),
++        pre_lock_filter: impl Fn(&TransactionState<Tx>) -> PreLockFilterAction,
++    ) -> Result<SchedulingSummary, SchedulerError> {
++        let mut summary = SchedulingSummary {
++            starting_queue_size: container.queue_size(),
++            starting_buffer_size: container.buffer_size(),
++            ..SchedulingSummary::default()
++        };
++        let mut budget = budget.saturating_sub(
++            self.common
++                .in_flight_tracker
++                .cus_in_flight_per_thread()
++                .iter()
++                .sum(),
++        );
++        let mut idle_workers: Vec<_> = self
++            .common
++            .in_flight_tracker
++            .num_in_flight_per_thread()
++            .iter()
++            .enumerate()
++            .filter_map(|(thread, &pending)| (pending == 0).then_some(thread))
++            .rev()
++            .collect();
++
++        if budget == 0 || idle_workers.is_empty() || summary.starting_queue_size == 0 {
++            return Ok(summary);
++        }
++        let candidates: Vec<_> = std::iter::from_fn(|| container.pop())
++            .take(LOOKAHEAD)
++            .collect();
++        let mut deferred = Vec::with_capacity(candidates.len());
++        for group in candidates.chunk_by(|a, b| a.priority == b.priority) {
++            if budget == 0 || idle_workers.is_empty() {
++                deferred.extend_from_slice(group);
++                continue;
++            }
++            let waves = if group.len() == 1 {
++                vec![vec![0]]
++            } else {
++                plan_group(container, group, idle_workers.len())
++            };
++            // Try the preferred wave first. If a member is blocked by a worker
++            // that is still running, later waves may fill the remaining slots.
++            for index in waves.into_iter().flatten() {
++                let id = group[index];
++                let Some(&worker) = idle_workers.last().filter(|_| budget > 0) else {
++                    deferred.push(id);
++                    continue;
++                };
++                let state = container
++                    .get_mut_transaction_state(id.id)
++                    .expect("queued transaction must exist");
++                match pre_lock_filter(state) {
++                    PreLockFilterAction::AttemptToSchedule => {}
++                }
++
++                let tx = state.transaction();
++                let keys = tx.account_keys();
++                let writes = keys
++                    .iter()
++                    .enumerate()
++                    .filter_map(|(index, key)| tx.is_writable(index).then_some(key));
++                let reads = keys
++                    .iter()
++                    .enumerate()
++                    .filter_map(|(index, key)| (!tx.is_writable(index)).then_some(key));
++                if self
++                    .common
++                    .account_locks
++                    .try_lock_accounts(writes, reads, ThreadSet::only(worker), |_| worker)
++                    .is_err()
++                {
++                    // For an idle worker, either lock error implies a conflict
++                    // with a transaction reserved for another worker.
++                    summary.num_unschedulable_conflicts += 1;
++                    deferred.push(id);
++                    continue;
++                }
++
++                let cost = state.cost();
++                let (tx, max_age) = state.take_transaction_for_scheduling();
++                self.common
++                    .batches
++                    .add_transaction_to_batch(worker, id.id, tx, max_age, cost);
++                idle_workers.pop();
++                budget = budget.saturating_sub(cost);
++            }
++        }
++
++        container.push_ids_into_queue(deferred.into_iter());
++        summary.num_scheduled = self.common.send_batches()?;
++        Ok(summary)
++    }
++
++    fn scheduling_common_mut(&mut self) -> &mut SchedulingCommon<Tx> {
++        &mut self.common
++    }
++}
++
++#[cfg(test)]
++#[path = "../test/native_scheduler.rs"]
++mod tests;
+diff --git a/cpp-scheduler/planner.cpp b/cpp-scheduler/planner.cpp
+new file mode 100644
+index 0000000..be17943
+--- /dev/null
++++ b/cpp-scheduler/planner.cpp
+@@ -0,0 +1,262 @@
++// SPDX-License-Identifier: Apache-2.0
++// The existing local C++ planning policy, with a C ABI for Bank scheduling.
++#include "planner.h"
++
++#include <algorithm>
++#include <numeric>
++#include <string>
++#include <string_view>
++#include <unordered_set>
++#include <utility>
++#include <vector>
++
++
++namespace {
++
++using Index = std::size_t;
++using Waves = std::vector<std::vector<Index>>;
++using Graph = std::vector<std::vector<Index>>;
++constexpr Index graph_search_limit = 800;
++
++struct Job {
++  std::string id;
++  std::vector<Index> writes;
++  std::vector<Index> reads;
++};
++
++struct AccountAccess {
++  std::vector<Index> writers;
++  std::vector<Index> readers;
++};
++
++struct Workload {
++  std::vector<Job> jobs;
++  std::vector<AccountAccess> accounts;
++};
++
++struct Plan {
++  Waves waves;
++  std::string_view strategy;
++};
++
++std::vector<Index> legacy_scores(const Workload& workload) {
++  std::vector<Index> scores(workload.jobs.size(), 0);
++  for (const auto& account : workload.accounts) {
++    for (const Index job : account.writers) scores[job] += account.writers.size() - 1;
++  }
++  return scores;
++}
++
++Index wave_lower_bound(const Workload& workload, Index workers) {
++  auto divide_up = [workers](Index jobs) { return jobs / workers + (jobs % workers != 0); };
++  Index bound = divide_up(workload.jobs.size());
++  for (const auto& account : workload.accounts) {
++    // Each writer occupies a separate wave, and readers of this account
++    // must fit into additional, writer-free waves.
++    bound = std::max(bound, account.writers.size() + divide_up(account.readers.size()));
++  }
++  return bound;
++}
++
++struct WaveLocks {
++  std::unordered_set<Index> writes;
++  std::unordered_set<Index> reads;
++
++  bool allows(const Job& job) const {
++    return std::none_of(job.writes.begin(), job.writes.end(), [&](Index key) {
++      return writes.contains(key) || reads.contains(key);
++    }) && std::none_of(job.reads.begin(), job.reads.end(), [&](Index key) {
++      return writes.contains(key);
++    });
++  }
++
++  void add(const Job& job) {
++    writes.insert(job.writes.begin(), job.writes.end());
++    reads.insert(job.reads.begin(), job.reads.end());
++  }
++};
++
++Waves first_fit(const Workload& workload, const std::vector<Index>& order, Index workers) {
++  Waves waves;
++  std::vector<WaveLocks> locks;
++  for (const Index index : order) {
++    const auto& job = workload.jobs[index];
++    Index wave = 0;
++    while (wave < waves.size() &&
++           (waves[wave].size() == workers || !locks[wave].allows(job))) {
++      ++wave;
++    }
++    if (wave == waves.size()) {
++      waves.emplace_back();
++      locks.emplace_back();
++    }
++    waves[wave].push_back(index);
++    locks[wave].add(job);
++  }
++  return waves;
++}
++
++Graph build_conflict_graph(const Workload& workload) {
++  Graph graph(workload.jobs.size());
++  auto connect = [&](Index first, Index second) {
++    graph[first].push_back(second);
++    graph[second].push_back(first);
++  };
++  for (const auto& access : workload.accounts) {
++    for (Index i = 0; i < access.writers.size(); ++i) {
++      const Index writer = access.writers[i];
++      for (Index j = i + 1; j < access.writers.size(); ++j) {
++        connect(writer, access.writers[j]);
++      }
++      for (const Index reader : access.readers) connect(writer, reader);
++    }
++  }
++  for (auto& neighbors : graph) {
++    std::sort(neighbors.begin(), neighbors.end());
++    neighbors.erase(std::unique(neighbors.begin(), neighbors.end()), neighbors.end());
++  }
++  return graph;
++}
++
++// Capacitated DSATUR. A transaction seeing more different conflicting waves
++// has fewer available choices. Prefer it, then favor remaining degree and
++// manifest order. Full waves obey the identical worker limit as first fit.
++Waves pack_by_saturation(const Graph& graph, Index workers, Index incumbent) {
++  const Index size = graph.size();
++  Waves waves;
++  std::vector<bool> placed(size, false);
++  std::vector<Index> saturation(size, 0);
++  std::vector<Index> remaining_degree;
++  remaining_degree.reserve(size);
++  for (const auto& neighbors : graph) remaining_degree.push_back(neighbors.size());
++  std::vector<std::vector<bool>> blocked(size, std::vector<bool>(incumbent, false));
++
++  for (Index step = 0; step < size; ++step) {
++    Index chosen = size;
++    for (Index job = 0; job < size; ++job) {
++      if (!placed[job] && (chosen == size ||
++          std::pair(saturation[job], remaining_degree[job]) >
++          std::pair(saturation[chosen], remaining_degree[chosen]))) {
++        chosen = job;
++      }
++    }
++    Index wave = 0;
++    while (wave < waves.size() &&
++           (waves[wave].size() == workers || blocked[chosen][wave])) {
++      ++wave;
++    }
++    if (wave == waves.size()) {
++      // The caller already has a feasible plan at the incumbent wave count.
++      if (wave + 1 == incumbent) return {};
++      waves.emplace_back();
++    }
++    waves[wave].push_back(chosen);
++    placed[chosen] = true;
++    if (waves[wave].size() == workers) {
++      // A full wave is unavailable to all remaining jobs, so it should
++      // contribute zero to their relative saturation.
++      for (Index job = 0; job < size; ++job) {
++        if (!placed[job] && blocked[job][wave]) --saturation[job];
++      }
++    }
++    for (const Index neighbor : graph[chosen]) {
++      if (placed[neighbor]) continue;
++      --remaining_degree[neighbor];
++      if (!blocked[neighbor][wave]) {
++        blocked[neighbor][wave] = true;
++        if (waves[wave].size() < workers) ++saturation[neighbor];
++      }
++    }
++  }
++  return waves;
++}
++
++Plan plan_workload(const Workload& workload, const std::vector<Index>& scores,
++                   Index workers, Index lower_bound, std::string_view policy) {
++  std::vector<Index> order(workload.jobs.size());
++  std::iota(order.begin(), order.end(), Index{0});
++
++  Plan best;
++  if (policy != "legacy") {
++    best = {first_fit(workload, order, workers), "fifo"};
++    if (policy == "fifo" || best.waves.size() == lower_bound) return best;
++  }
++  std::sort(order.begin(), order.end(), [&](Index first, Index second) {
++    if (scores[first] != scores[second]) return scores[first] > scores[second];
++    return workload.jobs[first].id < workload.jobs[second].id;
++  });
++  auto legacy = first_fit(workload, order, workers);
++  if (policy == "legacy") return {std::move(legacy), "most-conflicting-first"};
++  if (legacy.size() < best.waves.size()) {
++    best = {std::move(legacy), "most-conflicting-first"};
++  }
++  if (best.waves.size() > lower_bound && workload.jobs.size() <= graph_search_limit) {
++    auto packed = pack_by_saturation(build_conflict_graph(workload), workers, best.waves.size());
++    if (!packed.empty()) return {std::move(packed), "dsatur"};
++  }
++  return best;
++}
++
++}  // namespace
++
++extern "C" int penta_cpp_schedule(const std::uint64_t* ids, std::size_t jobs,
++                                 const std::size_t* offsets,
++                                 const std::uint32_t* accounts,
++                                 std::size_t account_count, std::size_t workers,
++                                 std::size_t* order) noexcept {
++  constexpr Index max_jobs = 64;
++  constexpr Index max_accounts_per_job = 256;
++  if (!ids || !offsets || !accounts || !order ||
++      jobs == 0 || jobs > max_jobs || workers == 0 || workers > max_jobs ||
++      account_count > jobs * max_accounts_per_job ||
++      offsets[0] != 0 || offsets[jobs] != account_count) {
++    return 1;
++  }
++
++  try {
++    Workload workload;
++    workload.jobs.reserve(jobs);
++    std::unordered_set<std::uint64_t> seen_ids;
++    for (Index i = 0; i < jobs; ++i) {
++      const auto begin = offsets[i];
++      const auto end = offsets[i + 1];
++      if (begin > end || end > account_count || end - begin > max_accounts_per_job ||
++          !seen_ids.insert(ids[i]).second) {
++        return 1;
++      }
++      auto id = std::to_string(ids[i]);
++      // Fixed-width labels preserve numeric transaction-ID order in the
++      // planner's existing lexical tie-break.
++      id.insert(0, 20 - id.size(), '0');
++      Job job{std::move(id), {}, {}};
++      std::unordered_set<Index> seen_accounts;
++      for (Index at = begin; at < end; ++at) {
++        const Index key = accounts[at] >> 1;
++        if (key >= account_count || !seen_accounts.insert(key).second) return 1;
++        if (workload.accounts.size() <= key) workload.accounts.resize(key + 1);
++        auto& access = workload.accounts[key];
++        if ((accounts[at] & 1) != 0) {
++          job.writes.push_back(key);
++          access.writers.push_back(i);
++        } else {
++          job.reads.push_back(key);
++          access.readers.push_back(i);
++        }
++      }
++      workload.jobs.push_back(std::move(job));
++    }
++
++    const auto scores = legacy_scores(workload);
++    const auto lower_bound = wave_lower_bound(workload, workers);
++    const Plan plan = plan_workload(workload, scores, workers, lower_bound, "adaptive");
++    Index written = 0;
++    for (const auto& wave : plan.waves) {
++      if (wave.size() > jobs - written) return 1;
++      for (const auto index : wave) order[written++] = index;
++    }
++    return written == jobs ? 0 : 1;
++  } catch (...) {
++    // No exception crosses the C ABI. The caller retains the original order.
++    return 1;
++  }
++}
+diff --git a/cpp-scheduler/planner.h b/cpp-scheduler/planner.h
+new file mode 100644
+index 0000000..3e31394
+--- /dev/null
++++ b/cpp-scheduler/planner.h
+@@ -0,0 +1,16 @@
++// SPDX-License-Identifier: Apache-2.0
++
++#ifndef PENTA_CPP_SCHEDULER_H
++#define PENTA_CPP_SCHEDULER_H
++
++#include <cstddef>
++#include <cstdint>
++
++// The caller owns all buffers. Accounts use (dense_index << 1) | writable.
++// offsets contains jobs + 1 entries; order receives jobs input indices.
++extern "C" int penta_cpp_schedule(const std::uint64_t* ids, std::size_t jobs,
++                                 const std::size_t* offsets,
++                                 const std::uint32_t* accounts,
++                                 std::size_t account_count, std::size_t workers,
++                                 std::size_t* order) noexcept;
++#endif
+diff --git a/test/cpp_scheduler_bridge.rs b/test/cpp_scheduler_bridge.rs
+new file mode 100644
+index 0000000..8c8979a
+--- /dev/null
++++ b/test/cpp_scheduler_bridge.rs
+@@ -0,0 +1,44 @@
++// SPDX-License-Identifier: Apache-2.0
++
++#[path = "../cpp-scheduler/bridge.rs"]
++mod bridge;
++
++#[test]
++fn uses_the_existing_adaptive_plan_on_a_conflict_graph() {
++    let mut accounts = Vec::new();
++    let mut offsets = vec![0];
++    for index in 0..4 {
++        for left in [true, false] {
++            for other in 0..4 {
++                if index != other {
++                    let edge = if left { index * 4 + other } else { other * 4 + index };
++                    accounts.push(edge * 2 + 1);
++                }
++            }
++            offsets.push(accounts.len());
++        }
++    }
++    let ranked = bridge::rank(&[0, 1, 2, 3, 4, 5, 6, 7], &offsets, &accounts, 4).unwrap();
++    // Match the original command-line planner on the same crown fixture.
++    assert_eq!(ranked, [0, 4, 2, 6, 3, 1, 5, 7]);
++}
++
++#[test]
++fn rw_conflicts_change_order_but_reads_can_share() {
++    let ranked = bridge::rank(
++        &[3, 2, 1],
++        &[0, 2, 4, 5],
++        &[1, 2, 5, 3, 2],
++        2,
++    ).unwrap();
++    assert_eq!(ranked, [0, 2, 1]);
++}
++
++#[test]
++fn rejects_malformed_abi_inputs() {
++    assert!(bridge::rank(&[1, 2], &[0, 2, 1], &[1], 2).is_none());
++    assert!(bridge::rank(&[1, 2], &[0, 1, 1], &[1], 0).is_none());
++    assert!(bridge::rank(&[1, 1], &[0, 1, 2], &[1, 3], 2).is_none());
++    assert!(bridge::rank(&[1], &[0, 2], &[1, 1], 2).is_none());
++    assert!(bridge::rank(&[1], &[0, 1], &[19], 2).is_none());
++}
+diff --git a/test/cpp_scheduler_hook.rs b/test/cpp_scheduler_hook.rs
+new file mode 100644
+index 0000000..c5b528c
+--- /dev/null
++++ b/test/cpp_scheduler_hook.rs
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: Apache-2.0
++
++#[test]
++fn test_cpp_order_only_changes_ties_and_preserves_failed_groups() {
++    let high = TransactionPriorityId::new(6, 10);
++    let first = TransactionPriorityId::new(4, 9);
++    let second = TransactionPriorityId::new(4, 8);
++    let third = TransactionPriorityId::new(4, 7);
++    let low_first = TransactionPriorityId::new(2, 6);
++    let low_second = TransactionPriorityId::new(2, 5);
++    let mut candidates = [high, first, second, third, low_first, low_second];
++
++    reorder_cpp_groups(&mut candidates, |group| {
++        if group[0].priority == 2 {
++            return None;
++        }
++        // First and second share a writable account. Third can join first.
++        cpp_scheduler::rank(&[9, 8, 7], &[0, 1, 2, 3], &[1, 1, 3], 2)
++    });
++    assert_eq!(candidates, [high, first, third, second, low_first, low_second]);
++}
+diff --git a/test/native_planner_parity.rs b/test/native_planner_parity.rs
+new file mode 100644
+index 0000000..538674e
+--- /dev/null
++++ b/test/native_planner_parity.rs
+@@ -0,0 +1,129 @@
++// SPDX-License-Identifier: Apache-2.0
++
++#[path = "../cpp-scheduler/native_planner.rs"]
++mod native;
++#[path = "../cpp-scheduler/bridge.rs"]
++mod reference;
++
++use std::collections::HashSet;
++
++fn compare(ids: &[u64], accounts: &[Vec<u32>], workers: usize) -> Vec<Vec<usize>> {
++    let jobs: Vec<_> = ids
++        .iter()
++        .zip(accounts)
++        .map(|(&id, keys)| native::Job {
++            id: id as usize,
++            writes: keys
++                .iter()
++                .filter(|&&key| key & 1 == 1)
++                .map(|key| (*key >> 1) as usize)
++                .collect(),
++            reads: keys
++                .iter()
++                .filter(|&&key| key & 1 == 0)
++                .map(|key| (*key >> 1) as usize)
++                .collect(),
++        })
++        .collect();
++    let account_count = jobs
++        .iter()
++        .flat_map(|job| job.writes.iter().chain(&job.reads))
++        .max()
++        .map_or(0, |key| key + 1);
++    let mut offsets = vec![0];
++    let mut packed = Vec::new();
++    for keys in accounts {
++        packed.extend(keys);
++        offsets.push(packed.len());
++    }
++    let expected = reference::rank(ids, &offsets, &packed, workers).unwrap();
++    let waves = native::plan(&jobs, account_count, workers);
++    assert_eq!(
++        waves.iter().flatten().copied().collect::<Vec<_>>(),
++        expected
++    );
++    for wave in &waves {
++        assert!(wave.len() <= workers);
++        let mut reads = HashSet::new();
++        let mut writes = HashSet::new();
++        for &index in wave {
++            for key in &jobs[index].writes {
++                assert!(!reads.contains(key) && writes.insert(*key));
++            }
++            for key in &jobs[index].reads {
++                assert!(!writes.contains(key));
++                reads.insert(*key);
++            }
++        }
++    }
++    waves
++}
++
++#[test]
++fn crown_uses_both_waves_in_the_same_order_as_cpp() {
++    let mut accounts = Vec::new();
++    for index in 0..4 {
++        for left in [true, false] {
++            let keys = (0..4)
++                .filter(|&other| index != other)
++                .map(|other| {
++                    if left {
++                        index * 4 + other
++                    } else {
++                        other * 4 + index
++                    }
++                })
++                .map(|edge| edge * 2 + 1)
++                .collect();
++            accounts.push(keys);
++        }
++    }
++    assert_eq!(
++        compare(&[0, 1, 2, 3, 4, 5, 6, 7], &accounts, 4),
++        [vec![0, 4, 2, 6], vec![3, 1, 5, 7]],
++    );
++}
++
++#[test]
++fn shares_read_locks_and_separates_writers() {
++    assert_eq!(
++        compare(&[3, 2, 1], &[vec![1, 2], vec![5, 3], vec![2]], 2),
++        [vec![0, 2], vec![1]]
++    );
++}
++
++#[test]
++fn matches_cpp_on_1920_deterministic_windows() {
++    let mut random = 0x57f0_u32;
++    let mut next = |limit| {
++        random ^= random << 13;
++        random ^= random >> 17;
++        random ^= random << 5;
++        random % limit
++    };
++    for workers in [1, 2, 4, 8, 16, 32, 48, 64] {
++        for case in 0..240 {
++            let count = (case % native::LOOKAHEAD + 1) as u32;
++            let keys_per_job = (case % 7 + 1) as u32;
++            let key_space = (count / (case as u32 % 5 + 1)).max(keys_per_job);
++            let mut accounts = Vec::new();
++            for _ in 0..count {
++                let mut seen = HashSet::new();
++                let mut keys = Vec::new();
++                while keys.len() < keys_per_job as usize {
++                    let key = next(key_space);
++                    if seen.insert(key) {
++                        let writable = next(100) < (case % 6 * 20) as u32;
++                        keys.push(key * 2 + u32::from(writable));
++                    }
++                }
++                accounts.push(keys);
++            }
++            let mut ids: Vec<_> = (0..u64::from(count)).collect();
++            for index in (1..count).rev() {
++                ids.swap(index as usize, next(index + 1) as usize);
++            }
++            compare(&ids, &accounts, workers);
++        }
++    }
++}
+diff --git a/test/native_scheduler.rs b/test/native_scheduler.rs
+new file mode 100644
+index 0000000..b0a1467
+--- /dev/null
++++ b/test/native_scheduler.rs
+@@ -0,0 +1,208 @@
++// SPDX-License-Identifier: Apache-2.0
++
++use {
++    super::*,
++    crate::banking_stage::{
++        consumer::RetryableIndex, scheduler_messages::MaxAge,
++        transaction_scheduler::transaction_state_container::TransactionStateContainer,
++    },
++    crossbeam_channel::unbounded,
++    solana_message::Message,
++    solana_runtime_transaction::runtime_transaction::RuntimeTransaction,
++    solana_system_interface::instruction::transfer,
++    solana_transaction::{sanitized::SanitizedTransaction, Transaction},
++};
++
++type Tx = RuntimeTransaction<SanitizedTransaction>;
++
++fn insert(
++    container: &mut TransactionStateContainer<Tx>,
++    destinations: &[Pubkey],
++    priority: u64,
++    cost: u64,
++) {
++    let from = Pubkey::new_unique();
++    let instructions: Vec<_> = destinations
++        .iter()
++        .map(|key| transfer(&from, key, 1))
++        .collect();
++    let message = Message::new(&instructions, Some(&from));
++    let transaction = Tx::from_transaction_for_tests(Transaction::new_unsigned(message));
++    assert!(!container.insert_new_transaction(transaction, MaxAge::MAX, priority, cost));
++}
++
++#[test]
++fn dispatches_independent_work_and_defers_conflicts_until_completion() {
++    let (senders, workers): (Vec<_>, Vec<_>) = (0..2).map(|_| unbounded()).unzip();
++    let (finished, completed) = unbounded();
++    let mut scheduler = NativeScheduler::new(senders, completed);
++    let mut container = TransactionStateContainer::with_capacity(8);
++
++    let shared = Pubkey::new_unique();
++    insert(&mut container, &[shared], 5, 10);
++    insert(&mut container, &[shared], 4, 10);
++    insert(&mut container, &[Pubkey::new_unique()], 3, 10);
++
++    let mut run = |scheduler: &mut NativeScheduler<Tx>, budget| {
++        scheduler
++            .schedule(
++                &mut container,
++                budget,
++                |_, _| unreachable!("this policy uses the pre-lock filter"),
++                |_| PreLockFilterAction::AttemptToSchedule,
++            )
++            .unwrap()
++    };
++
++    let summary = run(&mut scheduler, 100);
++    assert_eq!(summary.num_scheduled, 2);
++    assert_eq!(summary.num_unschedulable_conflicts, 1);
++    let first = workers[0].try_recv().unwrap();
++    let independent = workers[1].try_recv().unwrap();
++    assert_eq!(first.ids, [0]);
++    assert_eq!(independent.ids, [2]);
++    assert_eq!(run(&mut scheduler, 100).num_scheduled, 0);
++
++    finished
++        .send(FinishedConsumeWork {
++            work: independent,
++            retryable_indexes: vec![],
++        })
++        .unwrap();
++    assert_eq!(scheduler.receive_completed(&mut container).unwrap(), (1, 0));
++    let summary = scheduler
++        .schedule(
++            &mut container,
++            100,
++            |_, _| {},
++            |_| PreLockFilterAction::AttemptToSchedule,
++        )
++        .unwrap();
++    assert_eq!(summary.num_unschedulable_conflicts, 1);
++    assert_eq!(summary.num_scheduled, 0);
++    assert_eq!(container.queue_size(), 1);
++    assert!(workers[1].is_empty());
++
++    finished
++        .send(FinishedConsumeWork {
++            work: first,
++            retryable_indexes: vec![],
++        })
++        .unwrap();
++    assert_eq!(scheduler.receive_completed(&mut container).unwrap(), (1, 0));
++    let summary = scheduler
++        .schedule(
++            &mut container,
++            100,
++            |_, _| {},
++            |_| PreLockFilterAction::AttemptToSchedule,
++        )
++        .unwrap();
++    assert_eq!(summary.num_scheduled, 1);
++    let deferred = workers[0].try_recv().unwrap();
++    assert_eq!(deferred.ids, [1]);
++    assert!(container.is_empty());
++    finished
++        .send(FinishedConsumeWork {
++            work: deferred,
++            retryable_indexes: vec![],
++        })
++        .unwrap();
++    assert_eq!(scheduler.receive_completed(&mut container).unwrap(), (1, 0));
++    assert_eq!(container.buffer_size(), 0);
++}
++
++#[test]
++fn preserves_budget_and_retries_through_agave_completion() {
++    let (first_sender, first_worker) = unbounded();
++    let (second_sender, second_worker) = unbounded();
++    let (finished, completed) = unbounded();
++    let mut scheduler = NativeScheduler::new(vec![first_sender, second_sender], completed);
++    let mut container = TransactionStateContainer::with_capacity(8);
++    insert(&mut container, &[Pubkey::new_unique()], 5, 10);
++    insert(&mut container, &[Pubkey::new_unique()], 4, 10);
++
++    let schedule = |scheduler: &mut NativeScheduler<Tx>, container: &mut _, budget| {
++        scheduler
++            .schedule(
++                container,
++                budget,
++                |_, _| {},
++                |_| PreLockFilterAction::AttemptToSchedule,
++            )
++            .unwrap()
++    };
++    assert_eq!(schedule(&mut scheduler, &mut container, 0).num_scheduled, 0);
++    assert_eq!(container.queue_size(), 2);
++    assert_eq!(
++        schedule(&mut scheduler, &mut container, 10).num_scheduled,
++        1
++    );
++    assert_eq!(container.queue_size(), 1);
++    assert_eq!(
++        schedule(&mut scheduler, &mut container, 10).num_scheduled,
++        0
++    );
++    assert!(second_worker.is_empty());
++
++    finished
++        .send(FinishedConsumeWork {
++            work: first_worker.try_recv().unwrap(),
++            retryable_indexes: vec![RetryableIndex {
++                index: 0,
++                immediately_retryable: true,
++            }],
++        })
++        .unwrap();
++    assert_eq!(scheduler.receive_completed(&mut container).unwrap(), (1, 1));
++    assert_eq!(container.queue_size(), 2);
++    assert_eq!(
++        schedule(&mut scheduler, &mut container, 20).num_scheduled,
++        2
++    );
++    assert_eq!(first_worker.try_recv().unwrap().ids, [0]);
++    assert_eq!(second_worker.try_recv().unwrap().ids, [1]);
++}
++
++#[test]
++fn adaptive_plan_selects_the_four_independent_jobs_to_dispatch_first() {
++    let (senders, workers): (Vec<_>, Vec<_>) = (0..4).map(|_| unbounded()).unzip();
++    let (_finished, completed) = unbounded();
++    let mut scheduler = NativeScheduler::new(senders, completed);
++    let mut container = TransactionStateContainer::with_capacity(16);
++
++    // Insert in reverse order so equal-priority queue pops alternate sides
++    // of the crown graph, where first-fit needs more waves than the planner.
++    let edge_keys: [Pubkey; 16] = std::array::from_fn(|_| Pubkey::new_unique());
++    for index in (0..4).rev() {
++        for left in [false, true] {
++            let keys: Vec<_> = (0..4)
++                .filter(|&other| other != index)
++                .map(|other| {
++                    edge_keys[if left {
++                        index * 4 + other
++                    } else {
++                        other * 4 + index
++                    }]
++                })
++                .collect();
++            insert(&mut container, &keys, 5, 10);
++        }
++    }
++
++    let summary = scheduler
++        .schedule(
++            &mut container,
++            100,
++            |_, _| {},
++            |_| PreLockFilterAction::AttemptToSchedule,
++        )
++        .unwrap();
++    assert_eq!(summary.num_scheduled, 4);
++    let first_wave: Vec<_> = workers
++        .iter()
++        .map(|worker| worker.try_recv().unwrap().ids[0])
++        .collect();
++    assert_eq!(first_wave, [7, 3, 5, 1]);
++    assert_eq!(container.queue_size(), 4);
++}
+diff --git a/test/prepare_native_matrix.py b/test/prepare_native_matrix.py
+new file mode 100644
+index 0000000..1cff0cc
+--- /dev/null
++++ b/test/prepare_native_matrix.py
+@@ -0,0 +1,161 @@
++# SPDX-License-Identifier: Apache-2.0
++
++from collections import Counter
++import csv
++from hashlib import sha256
++from itertools import combinations, product
++import json
++from pathlib import Path
++import re
++import shutil
++import subprocess
++
++fork = Path.cwd()
++assert subprocess.check_output(["git", "branch", "--show-current"], text=True).strip() == "cpp-scheduler-local"
++project = fork.parent.parent
++out = fork / "results" / "native-scheduler-matrix"
++out.mkdir(mode=0o700)
++workload_sizes = (100, 200, 400)
++profiles = (10, 25, 50, 90)
++worker_counts = (2, 4, 8, 16, 32)
++operations = ("record_temperature_checkpoint", "transfer_quantity", "record_vial_opening", "consume_doses")
++idl = json.loads((project / "solana/target/idl/vaccine_supply_chain.json").read_text())
++account_meta = {i["name"]: i["accounts"] for i in idl["instructions"] if i["name"] in operations}
++assert set(account_meta) == set(operations)
++reports = []
++roles = {kind: set() for kind in ("manufacturer", "distributor", "centre")}
++for size, percent in product(workload_sizes, profiles):
++    original = project / "benchmark" / "results-v3" / f"workload_{size}_{percent}.tsv"
++    frozen = out / original.name
++    shutil.copyfile(original, frozen)
++    assert sha256(frozen.read_bytes()).digest() == sha256(original.read_bytes()).digest()
++    with frozen.open(newline="") as source:
++        rows = list(csv.DictReader(source, delimiter="\t"))
++
++    assert len(rows) == size
++    assert len({row["transaction_id"] for row in rows}) == size
++    assert Counter(row["operation"] for row in rows) == Counter({operation: size // len(operations) for operation in operations})
++    assert len({row["fee_payer_label"] for row in rows}) == size
++    condition = {"batches": {}, "transactions": []}
++    for row in rows:
++        batch = row["batch_label"]
++        txid = row["transaction_id"]
++        suffix = txid.removeprefix("vax-tx-")
++        assert re.fullmatch(r"\d{4}", suffix)
++        op = row["operation"]
++        match = re.fullmatch(r"(manufacturer|centre):(\d{3})", row["authority_label"])
++        assert match is not None, row
++        actor_index = "001" if batch == "batch:hot" else match.group(2)
++        owner = f"manufacturer:{actor_index}"
++        distributor = f"distributor:{actor_index}"
++        centre = f"centre:{actor_index}"
++        roles["manufacturer"].add(owner)
++        roles["distributor"].add(distributor)
++        if op != "record_temperature_checkpoint":
++            roles["centre"].add(centre)
++        batch_setup = condition["batches"].setdefault(batch, {
++            "batchId": f"NATIVE-{size}-{percent}-{len(condition['batches']) + 1:03d}",
++            "manufacturer": owner,
++            "distributor": distributor,
++            "centre": None,
++            "registeredQuantity": 10000,
++            "centreSeedQuantity": 0,
++            "preopenVial": False
++        })
++        assert batch_setup["distributor"] == distributor
++        if op != "record_temperature_checkpoint":
++            batch_setup["centre"] = centre
++        if op in ("record_vial_opening", "consume_doses"):
++            batch_setup["centreSeedQuantity"] = 500
++        if op == "consume_doses":
++            batch_setup["preopenVial"] = True
++
++        payer = row["fee_payer_label"]
++        own_inventory = f"distributor-inventory:{batch}"
++        centre_inventory = f"centre-inventory:{batch}"
++        system = "system-program"
++        centre_role = f"role:{centre}"
++        distributor_role = f"role:{distributor}"
++        if op == "record_temperature_checkpoint":
++            addresses = {
++                "batch": batch, "current_custodian": distributor, "current_role": distributor_role,
++                "payer": payer, "checkpoint": f"checkpoint:{suffix}", "system_program": system
++            }
++            arguments = {"stage": "distributor_dispatch"}
++        elif op == "transfer_quantity":
++            addresses = {
++                "source_facility": distributor, "source_role": distributor_role, "batch": batch,
++                "source_inventory": own_inventory, "destination_role": centre_role, "destination_facility": centre,
++                "payer": payer, "destination_inventory": centre_inventory, "system_program": system
++            }
++            arguments = {"quantity": 10}
++        elif op == "record_vial_opening":
++            addresses = {
++                "centre": centre, "centre_role": centre_role, "batch": batch,
++                "centre_inventory": centre_inventory, "open_vial_policy": "open-vial-policy",
++                "payer": payer, "vial_opening": f"vial-opening:{suffix}", "system_program": system
++            }
++            arguments = {}
++        else:
++            addresses = {
++                "centre": centre, "centre_role": centre_role, "batch": batch,
++                "centre_inventory": centre_inventory, "vial_opening": f"preopened-vial:{batch}"
++            }
++            arguments = {"quantity": 1}
++        assert set(addresses) == {account["name"] for account in account_meta[op]}
++        write = {payer} | {addresses[account["name"]] for account in account_meta[op] if account.get("writable")}
++        readonly = set(addresses.values()) - write
++        old_write = set(row["writable_accounts"].split("|"))
++        normalized_old = {item.replace("manufacturer-inventory:", "distributor-inventory:", 1)
++                          if item.startswith("manufacturer-inventory:") else item for item in old_write}
++        assert write == normalized_old, (txid, write, normalized_old)
++        condition["transactions"].append({
++            "id": txid, "instruction": op, "batchId": batch_setup["batchId"], "feePayer": payer,
++            "writable": sorted(write), "readonly": sorted(readonly), "arguments": arguments
++        })
++
++    hot = [i for i, row in enumerate(rows) if row["batch_label"] == "batch:hot"]
++    assert len(hot) == size * percent // 100
++    assert len(hot) == sum(row["is_conflicting"].lower() == "true" for row in rows)
++    assert len(condition["batches"]) == size - len(hot) + bool(hot)
++    by_tx = condition["transactions"]
++    writes = [set(tx["writable"]) for tx in by_tx]
++    reads = [set(tx["readonly"]) for tx in by_tx]
++    overlaps = {
++        (first, second)
++        for first, second in combinations(range(size), 2)
++        if writes[first] & (writes[second] | reads[second]) or writes[second] & reads[first]
++    }
++    assert overlaps == set(combinations(hot, 2))
++    plan_path = out / f"account-plan-{size}-{percent}.json"
++    plan_path.write_text(json.dumps(condition, indent=2) + "\n")
++    reports.append({
++        "conflictPercent": percent, "transactions": size, "operations": {operation: size // len(operations) for operation in operations},
++        "hotTransactions": len(hot), "actualLockConflictPairsInLogicalPlan": len(overlaps),
++        "batches": len(condition["batches"]),
++        "centreInventoriesToSeed": sum(value["centreSeedQuantity"] > 0 for value in condition["batches"].values()),
++        "vialsToPreopen": sum(value["preopenVial"] for value in condition["batches"].values()),
++        "manifest": frozen.name, "sha256": sha256(frozen.read_bytes()).hexdigest(), "accountPlan": plan_path.name
++    })
++
++summary = {
++    "modes": ["stock", "custom"],
++    "validatorWorkers": list(worker_counts),
++    "pairedConditions": len(reports) * len(worker_counts),
++    "runsPerPass": 2 * len(reports) * len(worker_counts),
++    "timing": {
++        "validator": "Agave's existing banking_stage_scheduler_slot_timing.schedule_time_us",
++        "endToEnd": "monotonic time from first submission through all successful confirmations",
++        "throughput": "successfully confirmed transaction count divided by total elapsed seconds",
++        "speedup": "stock elapsed divided by custom elapsed, for matching successful outcomes and verified final state"
++    },
++    "conflictDefinition": "Fraction of transactions writing the deliberately shared Batch; each case lists the total conflicting pairs separately.",
++    "operations": list(operations),
++    "cases": reports,
++    "roleLabels": {name: sorted(labels) for name, labels in roles.items()},
++    "status": "unsigned logical plan; benchmark account initialization and timed submission have not run"
++}
++(out / "matrix-plan.json").write_text(json.dumps(summary, indent=2) + "\n")
++for item in reports:
++    print(f"{item['transactions']} transactions, {item['conflictPercent']}% hot: {item['batches']} batches, {item['hotTransactions']} hot writes, "
++          f"{item['actualLockConflictPairsInLogicalPlan']} conflicting pairs.")
+diff --git a/test/run_cpp_scheduler_tests.sh b/test/run_cpp_scheduler_tests.sh
+new file mode 100644
+index 0000000..7e1ed7f
+--- /dev/null
++++ b/test/run_cpp_scheduler_tests.sh
+@@ -0,0 +1,19 @@
++#!/usr/bin/env sh
++# SPDX-License-Identifier: Apache-2.0
++set -eu
++
++cd "$(dirname "$0")/.."
++mkdir -p results
++case "$(uname -s)" in
++    Darwin) cpp_runtime=c++ ;;
++    Linux) cpp_runtime=stdc++ ;;
++    *) echo "Unsupported C++ runtime" >&2; exit 1 ;;
++esac
++
++"${CXX:-c++}" -std=c++20 -O2 -Wall -Wextra -Werror -c \
++    cpp-scheduler/planner.cpp -o results/planner.o
++"${AR:-ar}" rcs results/libpenta_cpp_scheduler.a results/planner.o
++rustc --edition=2021 --test test/cpp_scheduler_bridge.rs \
++    -L native=results -l static=penta_cpp_scheduler -l "dylib=$cpp_runtime" \
++    -o results/cpp_scheduler_bridge_tests
++results/cpp_scheduler_bridge_tests

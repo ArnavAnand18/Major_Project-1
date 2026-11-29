@@ -1,0 +1,1782 @@
+{
+  "status": "complete",
+  "verifiedPairs": 60,
+  "verifiedModeRuns": 120,
+  "finalizedSubmissionsAcrossVerifiedRuns": 28000,
+  "confirmationTiming": "Wall time from first submission through observing all workload signatures confirmed.",
+  "schedulerTiming": "Time spent inside scheduler calls over workload slots, including idle calls.",
+  "comparisonLimit": "Use the matched stock and custom result for each condition. Transport and ledger retention settings vary across some conditions.",
+  "transactionsPerRun": [
+    100,
+    200,
+    400
+  ],
+  "conflictPercentages": [
+    10,
+    25,
+    50,
+    90
+  ],
+  "workerCounts": [
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "singleTrialPerMode": true,
+  "timingsAcross60": {
+    "pairs": 60,
+    "customFaster": 28,
+    "stockFaster": 32,
+    "medianCustomSpeedup": 0.9799138331633803
+  },
+  "finalTenTimings": {
+    "pairs": 10,
+    "customFaster": 9,
+    "stockFaster": 1,
+    "medianCustomSpeedup": 1.0399227760972451
+  },
+  "pairs": [
+    {
+      "transactions": 100,
+      "conflictPercent": 10,
+      "workers": 2,
+      "customSpeedup": 1.528820504405706,
+      "modes": {
+        "stock": {
+          "elapsedMs": 1737.6270000000002,
+          "tps": 57.54975032040823,
+          "schedulerTimeUs": 53465,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 1136.580125,
+          "tps": 87.98323831326894,
+          "schedulerTimeUs": 5187,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 1000000,
+      "source": "penta-matrix-workload-run-9xdzjpg9/profile-100-10/workers-2/comparison.json",
+      "sourceSha256": "50293b90c38979a09438b6eab216d985f0808327a93dd85e191dc7a52f04f643"
+    },
+    {
+      "transactions": 100,
+      "conflictPercent": 10,
+      "workers": 4,
+      "customSpeedup": 1.0019315892888683,
+      "modes": {
+        "stock": {
+          "elapsedMs": 1553.315875,
+          "tps": 64.3784059697452,
+          "schedulerTimeUs": 253980,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 1550.321291,
+          "tps": 64.50275860915077,
+          "schedulerTimeUs": 20412,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 1000000,
+      "source": "penta-matrix-workload-run-9xdzjpg9/profile-100-10/workers-4/comparison.json",
+      "sourceSha256": "1194c45df37ccdd90dfb46347dff345a33b9dbb6a5fcbfc7a2b467c67634ffa3"
+    },
+    {
+      "transactions": 100,
+      "conflictPercent": 10,
+      "workers": 8,
+      "customSpeedup": 1.0103215840752708,
+      "modes": {
+        "stock": {
+          "elapsedMs": 1707.4049999999997,
+          "tps": 58.56841229819522,
+          "schedulerTimeUs": 430829,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 1689.961916,
+          "tps": 59.17293108988617,
+          "schedulerTimeUs": 304457,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 1000000,
+      "source": "penta-matrix-workload-run-9xdzjpg9/profile-100-10/workers-8/comparison.json",
+      "sourceSha256": "9217594e4fec6aef19b80ce2cf81939beab6a7155699edc9852e78b8a31a15e5"
+    },
+    {
+      "transactions": 100,
+      "conflictPercent": 10,
+      "workers": 16,
+      "customSpeedup": 1.0606600641453283,
+      "modes": {
+        "stock": {
+          "elapsedMs": 1735.8272500000003,
+          "tps": 57.609419370504746,
+          "schedulerTimeUs": 535416,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 1636.553792,
+          "tps": 61.10401044489468,
+          "schedulerTimeUs": 381461,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 1000000,
+      "source": "penta-matrix-workload-run-9xdzjpg9/profile-100-10/workers-16/comparison.json",
+      "sourceSha256": "e8fbad14bd445ec56e6fd2ae01def07aabf655418e2e45df79df7e0af6913eef"
+    },
+    {
+      "transactions": 100,
+      "conflictPercent": 10,
+      "workers": 32,
+      "customSpeedup": 1.3851373833789666,
+      "modes": {
+        "stock": {
+          "elapsedMs": 1626.5431669999998,
+          "tps": 61.48007752197579,
+          "schedulerTimeUs": 675772,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 1174.2829169999998,
+          "tps": 85.15835370872556,
+          "schedulerTimeUs": 362618,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 1000000,
+      "source": "penta-matrix-workload-run-9xdzjpg9/profile-100-10/workers-32/comparison.json",
+      "sourceSha256": "22353c4cf69550d5121270eb7148460a108f5a8829f72470f758e1545844dd77"
+    },
+    {
+      "transactions": 100,
+      "conflictPercent": 25,
+      "workers": 2,
+      "customSpeedup": 0.8588849083213543,
+      "modes": {
+        "stock": {
+          "elapsedMs": 671.8042079999999,
+          "tps": 148.85289316318188,
+          "schedulerTimeUs": 5390,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 782.1818749999999,
+          "tps": 127.84750349782782,
+          "schedulerTimeUs": 9950,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-100-25/workers-2/comparison.json",
+      "sourceSha256": "d251793d97555ce519494821ad9d637beab2bb9e85bfbdbe0b76054a1f3ae019"
+    },
+    {
+      "transactions": 100,
+      "conflictPercent": 25,
+      "workers": 4,
+      "customSpeedup": 0.7012732490183732,
+      "modes": {
+        "stock": {
+          "elapsedMs": 556.025709,
+          "tps": 179.84779908800942,
+          "schedulerTimeUs": 7647,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 792.88025,
+          "tps": 126.12245039525199,
+          "schedulerTimeUs": 8805,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-100-25/workers-4/comparison.json",
+      "sourceSha256": "9801f365c123feabec2da633dc43c7f90deb844799243e8e586278bb915aff4e"
+    },
+    {
+      "transactions": 100,
+      "conflictPercent": 25,
+      "workers": 8,
+      "customSpeedup": 0.8902080554334125,
+      "modes": {
+        "stock": {
+          "elapsedMs": 837.0502090000001,
+          "tps": 119.46714656396435,
+          "schedulerTimeUs": 19446,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 940.2860420000001,
+          "tps": 106.3506162308852,
+          "schedulerTimeUs": 21506,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-100-25/workers-8/comparison.json",
+      "sourceSha256": "2cdd85db45dfea6f482d57f6f04b402738760e33a5f8869d9662f8d137fe1dfa"
+    },
+    {
+      "transactions": 100,
+      "conflictPercent": 25,
+      "workers": 16,
+      "customSpeedup": 0.9814039488260184,
+      "modes": {
+        "stock": {
+          "elapsedMs": 757.5413329999999,
+          "tps": 132.00599841065045,
+          "schedulerTimeUs": 306235,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 771.8955420000001,
+          "tps": 129.55120810893345,
+          "schedulerTimeUs": 70047,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-100-25/workers-16/comparison.json",
+      "sourceSha256": "fa60ddf8259987e5fb8d3c559fdcfa5ee2c681098887a3918a774737d7d0fb2a"
+    },
+    {
+      "transactions": 100,
+      "conflictPercent": 25,
+      "workers": 32,
+      "customSpeedup": 1.368736326985128,
+      "modes": {
+        "stock": {
+          "elapsedMs": 990.6159580000001,
+          "tps": 100.94729364333539,
+          "schedulerTimeUs": 404359,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 723.7449160000001,
+          "tps": 138.17022792046802,
+          "schedulerTimeUs": 259940,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-100-25/workers-32/comparison.json",
+      "sourceSha256": "89762a4bbcc897caf74c5f12e2e05c1479bad692e4ccb13967c38d8406208628"
+    },
+    {
+      "transactions": 100,
+      "conflictPercent": 50,
+      "workers": 2,
+      "customSpeedup": 0.5656480914666934,
+      "modes": {
+        "stock": {
+          "elapsedMs": 504.4052079999999,
+          "tps": 198.25330590163142,
+          "schedulerTimeUs": 4746,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 891.7297090000001,
+          "tps": 112.14160411022034,
+          "schedulerTimeUs": 20970,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-100-50/workers-2/comparison.json",
+      "sourceSha256": "170e21dc4368137cbf417f681725d194b6db6dd1bfdec56f9b56dee879aef7db"
+    },
+    {
+      "transactions": 100,
+      "conflictPercent": 50,
+      "workers": 4,
+      "customSpeedup": 1.2971982984001398,
+      "modes": {
+        "stock": {
+          "elapsedMs": 829.300709,
+          "tps": 120.5835216523371,
+          "schedulerTimeUs": 10481,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 639.301416,
+          "tps": 156.4207391025081,
+          "schedulerTimeUs": 51622,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-100-50/workers-4/comparison.json",
+      "sourceSha256": "18833502eabd3ee526331fa9a2998f1cb30e779bb756ffc54e75f49b240631ee"
+    },
+    {
+      "transactions": 100,
+      "conflictPercent": 50,
+      "workers": 8,
+      "customSpeedup": 0.8514047964310733,
+      "modes": {
+        "stock": {
+          "elapsedMs": 745.072,
+          "tps": 134.21521678441815,
+          "schedulerTimeUs": 16476,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 875.1089999999999,
+          "tps": 114.2714793242899,
+          "schedulerTimeUs": 49637,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-100-50/workers-8/comparison.json",
+      "sourceSha256": "8ae9555ef82d478d66de6e9fdebb56e984408e5379a88374d292d30617430ca9"
+    },
+    {
+      "transactions": 100,
+      "conflictPercent": 50,
+      "workers": 16,
+      "customSpeedup": 0.9591328483905192,
+      "modes": {
+        "stock": {
+          "elapsedMs": 856.530291,
+          "tps": 116.75010335390462,
+          "schedulerTimeUs": 304489,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 893.025708,
+          "tps": 111.97885917971804,
+          "schedulerTimeUs": 128209,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-100-50/workers-16/comparison.json",
+      "sourceSha256": "b02ba78d112d7361de78d17d38b5f555791dc99a32d29c35d25d6dbca64728d0"
+    },
+    {
+      "transactions": 100,
+      "conflictPercent": 50,
+      "workers": 32,
+      "customSpeedup": 0.9857100922407205,
+      "modes": {
+        "stock": {
+          "elapsedMs": 805.0909159999999,
+          "tps": 124.20957436315182,
+          "schedulerTimeUs": 401650,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 816.7623749999999,
+          "tps": 122.43463100268302,
+          "schedulerTimeUs": 290586,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-100-50/workers-32/comparison.json",
+      "sourceSha256": "0f311fdf7ee1986541a2410525eb7bab4ae7f46b478101e90628fba3c5b50bae"
+    },
+    {
+      "transactions": 100,
+      "conflictPercent": 90,
+      "workers": 2,
+      "customSpeedup": 0.9520343094249307,
+      "modes": {
+        "stock": {
+          "elapsedMs": 1376.1302500000002,
+          "tps": 72.66754000938501,
+          "schedulerTimeUs": 154193,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 1445.4628750000002,
+          "tps": 69.18199127044338,
+          "schedulerTimeUs": 443800,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-100-90-sweep-8r3oqxzq/workers-2/pilot-comparison.json",
+      "sourceSha256": "468114181159e26280d7a908b6936990782d2ca383d6b589583688202db5cdf6"
+    },
+    {
+      "transactions": 100,
+      "conflictPercent": 90,
+      "workers": 4,
+      "customSpeedup": 1.0725558288761425,
+      "modes": {
+        "stock": {
+          "elapsedMs": 1705.2366249999998,
+          "tps": 58.642887757586145,
+          "schedulerTimeUs": 313421,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 1589.8814579999998,
+          "tps": 62.897771086528394,
+          "schedulerTimeUs": 763862,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-100-90-sweep-8r3oqxzq/workers-4/pilot-comparison.json",
+      "sourceSha256": "72b22622af0d782ef57c0f90b9a5d280280cf74bed1c6ea9376f37975791f3f9"
+    },
+    {
+      "transactions": 100,
+      "conflictPercent": 90,
+      "workers": 8,
+      "customSpeedup": 1.0877640635199446,
+      "modes": {
+        "stock": {
+          "elapsedMs": 1842.082167,
+          "tps": 54.28639492388072,
+          "schedulerTimeUs": 616615,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 1693.4574590000002,
+          "tps": 59.050789536248985,
+          "schedulerTimeUs": 706525,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-100-90-sweep-8r3oqxzq/workers-8/pilot-comparison.json",
+      "sourceSha256": "b292959c846823799438af76c99ba23020d89d96227edb176421a0ea2713d893"
+    },
+    {
+      "transactions": 100,
+      "conflictPercent": 90,
+      "workers": 16,
+      "customSpeedup": 0.8598296459637399,
+      "modes": {
+        "stock": {
+          "elapsedMs": 1498.2939999999999,
+          "tps": 66.74257522221941,
+          "schedulerTimeUs": 708260,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 1742.5475,
+          "tps": 57.38724482402919,
+          "schedulerTimeUs": 816500,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-100-90-sweep-8r3oqxzq/workers-16/pilot-comparison.json",
+      "sourceSha256": "d6fbbd8f05c251c2b71dfe59c293bbbc9da7512a8a198f23ad92dd3ca00b4057"
+    },
+    {
+      "transactions": 100,
+      "conflictPercent": 90,
+      "workers": 32,
+      "customSpeedup": 0.7968162957771064,
+      "modes": {
+        "stock": {
+          "elapsedMs": 2228.769084,
+          "tps": 44.867815476212876,
+          "schedulerTimeUs": 1785495,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 2797.09275,
+          "tps": 35.751406527366676,
+          "schedulerTimeUs": 1638187,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-100-90-sweep-8r3oqxzq/workers-32/pilot-comparison.json",
+      "sourceSha256": "d4962a90f9b0d1546ab7608e20b900e1eff6de90cfb50aa2e4bf898a34409785"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 10,
+      "workers": 2,
+      "customSpeedup": 1.0937849566609668,
+      "modes": {
+        "stock": {
+          "elapsedMs": 1365.074708,
+          "tps": 146.51212774502594,
+          "schedulerTimeUs": 13382,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 1248.0284170000002,
+          "tps": 160.2527612958992,
+          "schedulerTimeUs": 5409,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-200-10/workers-2/comparison.json",
+      "sourceSha256": "4a598187f7c87d20926b9afb78cc5499b875ed7180cc939d373f61e6a8e0b178"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 10,
+      "workers": 4,
+      "customSpeedup": 0.9436428549558684,
+      "modes": {
+        "stock": {
+          "elapsedMs": 1271.3263749999999,
+          "tps": 157.31601572412907,
+          "schedulerTimeUs": 13371,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 1347.25375,
+          "tps": 148.45013420819944,
+          "schedulerTimeUs": 7767,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-200-10/workers-4/comparison.json",
+      "sourceSha256": "f7470cd0f5bea7f39fce22b04255a78be64eb7bcd7537bbe47f1419b1aee011a"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 10,
+      "workers": 8,
+      "customSpeedup": 0.6040356486697057,
+      "modes": {
+        "stock": {
+          "elapsedMs": 1282.1283329999999,
+          "tps": 155.99062500399484,
+          "schedulerTimeUs": 25842,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 2122.60375,
+          "tps": 94.22389836068083,
+          "schedulerTimeUs": 81345,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-200-10/workers-8/comparison.json",
+      "sourceSha256": "aa3b7bd8cb0cbd47a1e61e9733bb4ba6e8c2d6719b50ca842da4f9812afea03e"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 10,
+      "workers": 16,
+      "customSpeedup": 0.8710148519444311,
+      "modes": {
+        "stock": {
+          "elapsedMs": 1729.8230839999999,
+          "tps": 115.61876000493933,
+          "schedulerTimeUs": 662870,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 1985.98575,
+          "tps": 100.70565712770095,
+          "schedulerTimeUs": 534279,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-200-10/workers-16/comparison.json",
+      "sourceSha256": "5dafd9fc3de1a63a31673ee8381e5836b8a07a54cd168340effae9e59270281e"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 10,
+      "workers": 32,
+      "customSpeedup": 1.0516776279326439,
+      "modes": {
+        "stock": {
+          "elapsedMs": 1452.617542,
+          "tps": 137.68248986215258,
+          "schedulerTimeUs": 602966,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 1381.238417,
+          "tps": 144.7975943460889,
+          "schedulerTimeUs": 456863,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-200-10/workers-32/comparison.json",
+      "sourceSha256": "747f4b2d39b8f644ab7dfdc443d5676fbbf7ce01c2f72acba1a6907fa6a375da"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 25,
+      "workers": 2,
+      "customSpeedup": 1.033259089915172,
+      "modes": {
+        "stock": {
+          "elapsedMs": 2502.0818329999997,
+          "tps": 79.93343677340869,
+          "schedulerTimeUs": 90984,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 2421.5434999999998,
+          "tps": 82.59195013428419,
+          "schedulerTimeUs": 43158,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-200-25/workers-2/comparison.json",
+      "sourceSha256": "ac469a577c554d90adcfed008bba73412bc5bcfd05c8f1d311a4ec071191e943"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 25,
+      "workers": 4,
+      "customSpeedup": 0.9195662238174379,
+      "modes": {
+        "stock": {
+          "elapsedMs": 2378.0592910000005,
+          "tps": 84.10219238726287,
+          "schedulerTimeUs": 488720,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 2586.0663750000003,
+          "tps": 77.337535468323,
+          "schedulerTimeUs": 155951,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-200-25/workers-4/comparison.json",
+      "sourceSha256": "29d45b6b88b97daf577f2bef63d36fca6175702af1284a9ff4c46f0a70dc6724"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 25,
+      "workers": 8,
+      "customSpeedup": 0.861152397758744,
+      "modes": {
+        "stock": {
+          "elapsedMs": 2209.039541,
+          "tps": 90.53708468679692,
+          "schedulerTimeUs": 539242,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 2565.21325,
+          "tps": 77.96622756412162,
+          "schedulerTimeUs": 463081,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-200-25/workers-8/comparison.json",
+      "sourceSha256": "540b43a6a4f2ab0fb05d98cb23a63e5dc2b4ae6f4d32b55986253ae5fe71ba42"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 25,
+      "workers": 16,
+      "customSpeedup": 1.004846385118509,
+      "modes": {
+        "stock": {
+          "elapsedMs": 2504.6596670000004,
+          "tps": 79.85116805891376,
+          "schedulerTimeUs": 883421,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 2492.5796659999996,
+          "tps": 80.23815757149005,
+          "schedulerTimeUs": 626404,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-200-25/workers-16/comparison.json",
+      "sourceSha256": "ffe1cb0658ce672ed1c6c7dd8deb432ffc1c0f0966dd9f483f4d6d29afc042b7"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 25,
+      "workers": 32,
+      "customSpeedup": 1.1913695271694786,
+      "modes": {
+        "stock": {
+          "elapsedMs": 2508.6467089999996,
+          "tps": 79.72425901283019,
+          "schedulerTimeUs": 1131295,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 2105.6831249999996,
+          "tps": 94.98105276405254,
+          "schedulerTimeUs": 700387,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-200-25/workers-32/comparison.json",
+      "sourceSha256": "b590b6b097c95551790c864bb12143632e7b388b670a52a6976d57c61570c927"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 50,
+      "workers": 2,
+      "customSpeedup": 1.1301281686142188,
+      "modes": {
+        "stock": {
+          "elapsedMs": 2739.5011250000002,
+          "tps": 73.00599301633795,
+          "schedulerTimeUs": 137143,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 2424.0623329999994,
+          "tps": 82.50612918541647,
+          "schedulerTimeUs": 45486,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-200-50/workers-2/comparison.json",
+      "sourceSha256": "128474211a23a96d35860b6e6983944a8f8089ca20c7451f7b22ee2d4b6ca2ae"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 50,
+      "workers": 4,
+      "customSpeedup": 1.143269357366525,
+      "modes": {
+        "stock": {
+          "elapsedMs": 2863.835292,
+          "tps": 69.83641851145956,
+          "schedulerTimeUs": 551380,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 2504.952375,
+          "tps": 79.84183731237606,
+          "schedulerTimeUs": 266185,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-200-50/workers-4/comparison.json",
+      "sourceSha256": "83f036434e03e04b6f4c64cebe7cee7245c0f311f06d56eabe75168fb6faf87a"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 50,
+      "workers": 8,
+      "customSpeedup": 0.9784237175007421,
+      "modes": {
+        "stock": {
+          "elapsedMs": 2564.0414170000004,
+          "tps": 78.00186013921942,
+          "schedulerTimeUs": 729917,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 2620.5838750000003,
+          "tps": 76.31886996938802,
+          "schedulerTimeUs": 683440,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-200-50/workers-8/comparison.json",
+      "sourceSha256": "584e3b9b1fdb77d694b908b197180fdc6b80de0efc868ff346a5be4a3a5a5c22"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 50,
+      "workers": 16,
+      "customSpeedup": 1.0595767794918816,
+      "modes": {
+        "stock": {
+          "elapsedMs": 2495.9172079999994,
+          "tps": 80.13086305865961,
+          "schedulerTimeUs": 897088,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 2355.5793750000003,
+          "tps": 84.90480181759953,
+          "schedulerTimeUs": 754517,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-200-50/workers-16/comparison.json",
+      "sourceSha256": "ab0f4fb04a5d8bf4d5298f97411913eb3e373e9295f93d428f02f3df9fb8b634"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 50,
+      "workers": 32,
+      "customSpeedup": 0.9531220725913867,
+      "modes": {
+        "stock": {
+          "elapsedMs": 2365.262334,
+          "tps": 84.55721681483472,
+          "schedulerTimeUs": 1116307,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 2481.594333,
+          "tps": 80.59334974311452,
+          "schedulerTimeUs": 1028769,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-200-50/workers-32/comparison.json",
+      "sourceSha256": "dd6dd6dc75d2a7a3de103df980607679e81a1525018abfaccda80fd408eec314"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 90,
+      "workers": 2,
+      "customSpeedup": 0.8999327382102736,
+      "modes": {
+        "stock": {
+          "elapsedMs": 1795.137417,
+          "tps": 111.41208361320676,
+          "schedulerTimeUs": 95356,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 1994.7462079999998,
+          "tps": 100.26338147574512,
+          "schedulerTimeUs": 815604,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-worker-sweep-iws39ish/workers-2/pilot-comparison.json",
+      "sourceSha256": "4399ebcef4d5010ad157dd2495e80aaa6f9aff15d6c111973cc3e5b56262863e"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 90,
+      "workers": 4,
+      "customSpeedup": 1.3211146024625111,
+      "modes": {
+        "stock": {
+          "elapsedMs": 1934.8144999999997,
+          "tps": 103.36908266916545,
+          "schedulerTimeUs": 75366,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 1464.531916,
+          "tps": 136.562404557389,
+          "schedulerTimeUs": 813735,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-worker-sweep-iws39ish/workers-4/pilot-comparison.json",
+      "sourceSha256": "f621d876c2db3742927e401c7184fb3b2d14eb8c55ae2546d8f9939bfee83f7a"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 90,
+      "workers": 8,
+      "customSpeedup": 1.2793906209989332,
+      "modes": {
+        "stock": {
+          "elapsedMs": 2057.2214169999997,
+          "tps": 97.21850956211391,
+          "schedulerTimeUs": 682646,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 1607.9697500000002,
+          "tps": 124.38044932126364,
+          "schedulerTimeUs": 1050046,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-timed-pilot-qjr6e125/pilot-comparison.json",
+      "sourceSha256": "06b7bb6e5f1c725b809168db04f50fc42a2a8990c844a19604dae229a03d38e7"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 90,
+      "workers": 16,
+      "customSpeedup": 1.016411171848529,
+      "modes": {
+        "stock": {
+          "elapsedMs": 1944.470209,
+          "tps": 102.85577998279324,
+          "schedulerTimeUs": 879585,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 1913.074416,
+          "tps": 104.54376386370535,
+          "schedulerTimeUs": 1281049,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-worker-sweep-iws39ish/workers-16/pilot-comparison.json",
+      "sourceSha256": "1c870706a793733109b958d54016c5a6382cafe05ecf6c0082bec3d85fb0f2fe"
+    },
+    {
+      "transactions": 200,
+      "conflictPercent": 90,
+      "workers": 32,
+      "customSpeedup": 0.8668131244183911,
+      "modes": {
+        "stock": {
+          "elapsedMs": 1758.3741249999998,
+          "tps": 113.74143713585414,
+          "schedulerTimeUs": 1219245,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 2028.5504169999997,
+          "tps": 98.59257049956774,
+          "schedulerTimeUs": 1206047,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-worker-sweep-iws39ish/workers-32/pilot-comparison.json",
+      "sourceSha256": "9f0e46fcb1cc98554c45fd82c51f129a9b87845369614d1f6979d222c1d6163b"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 10,
+      "workers": 2,
+      "customSpeedup": 1.056297919117914,
+      "modes": {
+        "stock": {
+          "elapsedMs": 4831.5572090000005,
+          "tps": 82.7890435106302,
+          "schedulerTimeUs": 218999,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 4574.047833999999,
+          "tps": 87.44989438604111,
+          "schedulerTimeUs": 24868,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 1000000,
+      "source": "penta-matrix-workload-run-9xdzjpg9/profile-400-10/workers-2/comparison.json",
+      "sourceSha256": "c0470991c283092f00a0fe04f96330f1e48d99310f77552d456a5a02244c5fd1"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 10,
+      "workers": 4,
+      "customSpeedup": 0.8892513426945033,
+      "modes": {
+        "stock": {
+          "elapsedMs": 4846.07275,
+          "tps": 82.54106379232545,
+          "schedulerTimeUs": 908468,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 5449.609708,
+          "tps": 73.39975180475805,
+          "schedulerTimeUs": 149985,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 1000000,
+      "source": "penta-matrix-workload-run-9xdzjpg9/profile-400-10/workers-4/comparison.json",
+      "sourceSha256": "2309be6d6c258796432da06ffbdd58e8931896fccebe05dc297b6fb5ec62427b"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 10,
+      "workers": 8,
+      "customSpeedup": 1.0235476330765763,
+      "modes": {
+        "stock": {
+          "elapsedMs": 4796.2935,
+          "tps": 83.39773201952717,
+          "schedulerTimeUs": 1389322,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 4685.950458000001,
+          "tps": 85.36155121254163,
+          "schedulerTimeUs": 839151,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 1000000,
+      "source": "penta-matrix-workload-run-9xdzjpg9/profile-400-10/workers-8/comparison.json",
+      "sourceSha256": "0a8d260b7e79f364e7887e5ab3b4a6ab3957b78ed6066142dfdee6a0990e9f6c"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 10,
+      "workers": 16,
+      "customSpeedup": 1.0230408071314496,
+      "modes": {
+        "stock": {
+          "elapsedMs": 5040.358582999999,
+          "tps": 79.35943314610797,
+          "schedulerTimeUs": 1748654,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 4926.840208,
+          "tps": 81.18793853928864,
+          "schedulerTimeUs": 1234672,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 1000000,
+      "source": "penta-matrix-workload-run-9xdzjpg9/profile-400-10/workers-16/comparison.json",
+      "sourceSha256": "94909632d8c20379625d746e1f118ba1004216584bd3be538056ef12b45d2a90"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 10,
+      "workers": 32,
+      "customSpeedup": 1.1219703786596655,
+      "modes": {
+        "stock": {
+          "elapsedMs": 5089.1525,
+          "tps": 78.59854857955229,
+          "schedulerTimeUs": 2233724,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 4535.906292000001,
+          "tps": 88.18524331190041,
+          "schedulerTimeUs": 1627768,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 1000000,
+      "source": "penta-matrix-workload-run-9xdzjpg9/profile-400-10/workers-32/comparison.json",
+      "sourceSha256": "3fa7876a71d319b2cce8bb0ef40e327ad467fe63b608e2c4d8c95d18822f2504"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 25,
+      "workers": 2,
+      "customSpeedup": 0.9735681426399387,
+      "modes": {
+        "stock": {
+          "elapsedMs": 5036.85125,
+          "tps": 79.41469385263264,
+          "schedulerTimeUs": 205883,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 5173.599082999999,
+          "tps": 77.31561599242693,
+          "schedulerTimeUs": 37068,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-400-25/workers-2/comparison.json",
+      "sourceSha256": "2526c47f56803d8806e6d19d6f294338d4883ed8d04465097f214d3d75999a70"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 25,
+      "workers": 4,
+      "customSpeedup": 0.9568141083160071,
+      "modes": {
+        "stock": {
+          "elapsedMs": 4830.338125000001,
+          "tps": 82.80993786537456,
+          "schedulerTimeUs": 994488,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 5048.355875,
+          "tps": 79.23371685836233,
+          "schedulerTimeUs": 217997,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-400-25/workers-4/comparison.json",
+      "sourceSha256": "198221e94e65b048ede0dcf16a8b1a20d5de44cd063e99c0cd1e346f8ed884ad"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 25,
+      "workers": 8,
+      "customSpeedup": 0.9677775449911068,
+      "modes": {
+        "stock": {
+          "elapsedMs": 5018.559415999999,
+          "tps": 79.70414751387295,
+          "schedulerTimeUs": 1488234,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 5185.653916,
+          "tps": 77.13588420658499,
+          "schedulerTimeUs": 1051285,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-400-25/workers-8/comparison.json",
+      "sourceSha256": "692cc677306aba4fd745fee34b4bb1515de4baa386bc6aadc93fe5976c519666"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 25,
+      "workers": 16,
+      "customSpeedup": 1.133799940553967,
+      "modes": {
+        "stock": {
+          "elapsedMs": 5329.303083999999,
+          "tps": 75.05671824162292,
+          "schedulerTimeUs": 1749170,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 4700.391042,
+          "tps": 85.09930268052791,
+          "schedulerTimeUs": 1335880,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-400-25/workers-16/comparison.json",
+      "sourceSha256": "f30fdca65dd641630e37d746da98f25f37f784e85765894fbad6cb3e6a290fee"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 25,
+      "workers": 32,
+      "customSpeedup": 0.9244129673861883,
+      "modes": {
+        "stock": {
+          "elapsedMs": 4398.118208000001,
+          "tps": 90.94798754440389,
+          "schedulerTimeUs": 2031331,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 4757.741792,
+          "tps": 84.07349904372448,
+          "schedulerTimeUs": 1669149,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-400-25/workers-32/comparison.json",
+      "sourceSha256": "c52d538f6da15564eaff82e82eb103623502245d53b12c50b3b24b014f312763"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 50,
+      "workers": 2,
+      "customSpeedup": 0.9480812614419776,
+      "modes": {
+        "stock": {
+          "elapsedMs": 4627.218125000001,
+          "tps": 86.44502791836723,
+          "schedulerTimeUs": 206611,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 4880.6134170000005,
+          "tps": 81.95691111423258,
+          "schedulerTimeUs": 218546,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-400-50/workers-2/comparison.json",
+      "sourceSha256": "d160d8cc22634f6568bc3589a0e5ba67a7c6ca354b1217c6d711a28fd2a715bb"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 50,
+      "workers": 4,
+      "customSpeedup": 0.9337261741813991,
+      "modes": {
+        "stock": {
+          "elapsedMs": 4504.3147500000005,
+          "tps": 88.80374090198735,
+          "schedulerTimeUs": 896270,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 4824.0210830000005,
+          "tps": 82.91837724540889,
+          "schedulerTimeUs": 497347,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-400-50/workers-4/comparison.json",
+      "sourceSha256": "c877ccbf99dec48c88a693ef7418594dc82fd6ae8fe43754d7dcf81f4be2ec88"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 50,
+      "workers": 8,
+      "customSpeedup": 1.0907561680306364,
+      "modes": {
+        "stock": {
+          "elapsedMs": 5094.380999999999,
+          "tps": 78.51788077884243,
+          "schedulerTimeUs": 1451075,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 4670.503957999999,
+          "tps": 85.64386276021652,
+          "schedulerTimeUs": 1263335,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-400-50/workers-8/comparison.json",
+      "sourceSha256": "7390520bec3db62ea1f22170a31d6544d166c2789467a4605255f37530c6fee6"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 50,
+      "workers": 16,
+      "customSpeedup": 0.928674643987992,
+      "modes": {
+        "stock": {
+          "elapsedMs": 4449.026459000001,
+          "tps": 89.90730976455178,
+          "schedulerTimeUs": 1606302,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 4790.726750000001,
+          "tps": 83.49463888751325,
+          "schedulerTimeUs": 1419205,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-400-50/workers-16/comparison.json",
+      "sourceSha256": "ecb819692bb7081c15024b066d3a99827fad6b57e4a799e6a2199b2495986387"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 50,
+      "workers": 32,
+      "customSpeedup": 1.1245788271422659,
+      "modes": {
+        "stock": {
+          "elapsedMs": 5207.024041999999,
+          "tps": 76.81931114079539,
+          "schedulerTimeUs": 2331036,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 4630.19925,
+          "tps": 86.38937082459249,
+          "schedulerTimeUs": 1847280,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-matrix-workload-run-lxmz2fs9/profile-400-50/workers-32/comparison.json",
+      "sourceSha256": "98ec4972800c97faae56dea0123aef218e8d222d5a0a054fd52474e43f4a0a5d"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 90,
+      "workers": 2,
+      "customSpeedup": 0.9200924566713164,
+      "modes": {
+        "stock": {
+          "elapsedMs": 4840.971959,
+          "tps": 82.62803490450872,
+          "schedulerTimeUs": 279126,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 5261.397291000001,
+          "tps": 76.02543162521272,
+          "schedulerTimeUs": 3034014,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-400-90-sweep-qawz7nvs/workers-2/pilot-comparison.json",
+      "sourceSha256": "2147092ed897cf5919dccc130359ae2e802af45d709a77564a31336b45877bfd"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 90,
+      "workers": 4,
+      "customSpeedup": 0.7921583472514256,
+      "modes": {
+        "stock": {
+          "elapsedMs": 4478.556334,
+          "tps": 89.3144956028145,
+          "schedulerTimeUs": 885509,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 5653.612499999999,
+          "tps": 70.75122322232025,
+          "schedulerTimeUs": 4036211,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-400-90-sweep-qawz7nvs/workers-4/pilot-comparison.json",
+      "sourceSha256": "d4e7083b1c9d39f4ad4af3727eff8ce0f9d89468da61669f8b7a9f42dad9b3de"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 90,
+      "workers": 8,
+      "customSpeedup": 0.8951049778813941,
+      "modes": {
+        "stock": {
+          "elapsedMs": 4433.163374999999,
+          "tps": 90.22902297166074,
+          "schedulerTimeUs": 1858634,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 4952.674249999999,
+          "tps": 80.76444761130819,
+          "schedulerTimeUs": 3852035,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-400-90-sweep-qawz7nvs/workers-8/pilot-comparison.json",
+      "sourceSha256": "b13725e80eadbe7f0a9c6f8f3adee20e39e985c6d71f2efc743f9030346ad6c5"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 90,
+      "workers": 16,
+      "customSpeedup": 0.8292796121787905,
+      "modes": {
+        "stock": {
+          "elapsedMs": 4573.875875000001,
+          "tps": 87.45318214390764,
+          "schedulerTimeUs": 2692463,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 5515.480916,
+          "tps": 72.52314097210086,
+          "schedulerTimeUs": 3860675,
+          "maxConcurrentRpcBatches": null,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "custom",
+        "stock"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-400-90-sweep-qawz7nvs/workers-16/pilot-comparison.json",
+      "sourceSha256": "3a57f8700057c9a152e98423bfcbdf123e04b79bffec4636b09d7f62f5a25cbc"
+    },
+    {
+      "transactions": 400,
+      "conflictPercent": 90,
+      "workers": 32,
+      "customSpeedup": 1.0941612828323406,
+      "modes": {
+        "stock": {
+          "elapsedMs": 4883.0194169999995,
+          "tps": 81.9165286559007,
+          "schedulerTimeUs": 2737086,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        },
+        "custom": {
+          "elapsedMs": 4462.7967499999995,
+          "tps": 89.62989407931249,
+          "schedulerTimeUs": 3027360,
+          "maxConcurrentRpcBatches": 4,
+          "submitBatchSize": 16
+        }
+      },
+      "order": [
+        "stock",
+        "custom"
+      ],
+      "ledgerShredRetentionLimit": 10000,
+      "source": "penta-400-90-sweep-kg4iv_7x/workers-32/pilot-comparison.json",
+      "sourceSha256": "a1a1b8046b6b258a57027ebf876b3ab13a1a502f4cec8b16e676e18ee5ebb0dd"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# FastAPI backend and configuration
+fastapi
+uvicorn[standard]
+pydantic-settings
+
+# PostgreSQL persistence and migrations
+sqlalchemy
+alembic
+psycopg[binary]
+
+# Read-only Solana RPC client for the local chain indexer
+solana>=0.36,<1
+
+# Tests
+pytest
+httpx
+
+# Simulated-data generation and AI/ML
+pandas
+scikit-learn

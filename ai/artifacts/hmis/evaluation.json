@@ -1,0 +1,24 @@
+{
+  "data_kind": "reported_hmis_district_penta3_counts",
+  "source": "https://ckandev.indiadataportal.com/api/3/action/resource_show?id=bd560c85-ba92-4364-9e31-7411c93e4989",
+  "input_sha256": "4e2ff667bdb8bc696c1e39a2b7a1e53e420414b06f12935cb7b4a97f2dd239cb",
+  "model_seed": 20261126,
+  "month_first": "2019-01-01",
+  "month_last": "2020-02-01",
+  "source_observations": 5961,
+  "observations_in_evaluation_window": 3613,
+  "districts": 394,
+  "window_selection": "Longest consecutive period with at least 30 districts per month. Ties use the most recent period.",
+  "holdout_start": "2019-09-01",
+  "train_rows": 1323,
+  "test_rows": 1242,
+  "test_districts": 265,
+  "mean_absolute_error_doses": {
+    "moving_average": 516.5101986044016,
+    "random_forest": 461.12904331291645,
+    "lag_1": 400.5998389694042
+  },
+  "protocol": "Fixed model fitted before holdout. Each one-month forecast uses previously reported doses and calendar month.",
+  "selected_for_synthetic_scenario": "lag_1",
+  "synthetic_proposals": 11
+}

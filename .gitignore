@@ -1,0 +1,32 @@
+# Local secrets and environment settings
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Node/Vite
+node_modules/
+dist/
+
+# Generated local data and tool state
+*.log
+target/
+.anchor/
+test-ledger/
+ai/artifacts/
+
+# Local demo state and generated output
+.runtime/
+.live-verification/
+*.joblib
+*.pem
+*-keypair.json
+benchmark-keys/
+benchmark-ledger*/
+output/

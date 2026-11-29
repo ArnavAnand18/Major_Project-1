@@ -1,0 +1,5 @@
+.env
+.pytest_cache/
+.runtime/
+frontend/.vite-cache/
+ai/artifacts/anomaly/

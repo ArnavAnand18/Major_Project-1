@@ -1,0 +1,100 @@
+{
+  "data_kind": "synthetic policy simulation",
+  "planning_month": "2026-11-01",
+  "centres": 1000,
+  "seed": 20261126,
+  "repetitions": 20,
+  "assumptions": "Plans use forecast counts and scenario inventory. All policies face the same simulated monthly requests, drawn around the forecast with 15% standard deviation and spread evenly over the month. Transfers occur immediately at month start. Delays and shortened expiry are visible during planning. Expiry totals count doses expiring within the month.",
+  "summary": [
+    {
+      "scenario": "original_snapshot",
+      "policy": "no_redistribution",
+      "mean_unmet_doses": 35754.1,
+      "mean_expired_doses": 10.05,
+      "mean_donors_with_new_shortages": 0,
+      "mean_donor_added_unmet_doses": 0,
+      "mean_proposals": 0,
+      "mean_transferred_doses": 0
+    },
+    {
+      "scenario": "original_snapshot",
+      "policy": "simple_surplus",
+      "mean_unmet_doses": 35760.8,
+      "mean_expired_doses": 10.05,
+      "mean_donors_with_new_shortages": 0.65,
+      "mean_donor_added_unmet_doses": 31.9,
+      "mean_proposals": 27,
+      "mean_transferred_doses": 35
+    },
+    {
+      "scenario": "original_snapshot",
+      "policy": "expiry_aware",
+      "mean_unmet_doses": 34099.3,
+      "mean_expired_doses": 10.05,
+      "mean_donors_with_new_shortages": 17.8,
+      "mean_donor_added_unmet_doses": 236.3,
+      "mean_proposals": 51,
+      "mean_transferred_doses": 1911
+    },
+    {
+      "scenario": "delayed_deliveries",
+      "policy": "no_redistribution",
+      "mean_unmet_doses": 52939.75,
+      "mean_expired_doses": 10.05,
+      "mean_donors_with_new_shortages": 0,
+      "mean_donor_added_unmet_doses": 0,
+      "mean_proposals": 0,
+      "mean_transferred_doses": 0
+    },
+    {
+      "scenario": "delayed_deliveries",
+      "policy": "simple_surplus",
+      "mean_unmet_doses": 52946.45,
+      "mean_expired_doses": 10.05,
+      "mean_donors_with_new_shortages": 0.65,
+      "mean_donor_added_unmet_doses": 31.9,
+      "mean_proposals": 27,
+      "mean_transferred_doses": 35
+    },
+    {
+      "scenario": "delayed_deliveries",
+      "policy": "expiry_aware",
+      "mean_unmet_doses": 51505.45,
+      "mean_expired_doses": 10.05,
+      "mean_donors_with_new_shortages": 15.5,
+      "mean_donor_added_unmet_doses": 197.5,
+      "mean_proposals": 42,
+      "mean_transferred_doses": 1655
+    },
+    {
+      "scenario": "near_expiry_stock",
+      "policy": "no_redistribution",
+      "mean_unmet_doses": 37337.8,
+      "mean_expired_doses": 2853.2,
+      "mean_donors_with_new_shortages": 0,
+      "mean_donor_added_unmet_doses": 0,
+      "mean_proposals": 0,
+      "mean_transferred_doses": 0
+    },
+    {
+      "scenario": "near_expiry_stock",
+      "policy": "simple_surplus",
+      "mean_unmet_doses": 37342.45,
+      "mean_expired_doses": 2855.4,
+      "mean_donors_with_new_shortages": 0.65,
+      "mean_donor_added_unmet_doses": 31.9,
+      "mean_proposals": 27,
+      "mean_transferred_doses": 35
+    },
+    {
+      "scenario": "near_expiry_stock",
+      "policy": "expiry_aware",
+      "mean_unmet_doses": 35893.15,
+      "mean_expired_doses": 2792.4,
+      "mean_donors_with_new_shortages": 15,
+      "mean_donor_added_unmet_doses": 218.95,
+      "mean_proposals": 47,
+      "mean_transferred_doses": 1695
+    }
+  ]
+}

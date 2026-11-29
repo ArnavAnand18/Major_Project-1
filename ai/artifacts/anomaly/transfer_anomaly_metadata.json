@@ -1,0 +1,27 @@
+{
+  "advisory_notice": "Review prioritisation for simulated transfers only; it is not a fraud, vaccine-quality, potency, or clinical conclusion.",
+  "algorithm": "IsolationForest",
+  "contamination": 0.05,
+  "data_version": "sha256:a4fbb9a1a794da0ffe9b59164518e7381f7397b5c92edf81c5fc55eba782855b",
+  "feature_columns": [
+    "quantity",
+    "travel_hours",
+    "expiry_days_at_transfer",
+    "origin_missing",
+    "destination_missing",
+    "travel_time_missing",
+    "origin_actor_id",
+    "destination_actor_id"
+  ],
+  "feature_version": "transfer-features-v1",
+  "high_risk_count": 3,
+  "input_file": "custody_transfers.csv",
+  "model_version": "transfer-isolation-forest-v1",
+  "random_seed": 20261021,
+  "record_count": 60,
+  "risk_thresholds": {
+    "high": "IsolationForest outlier prediction (configured contamination fraction)",
+    "low": "below the medium review-score threshold",
+    "medium": "review score at or above the training-set 75th percentile, excluding high"
+  }
+}

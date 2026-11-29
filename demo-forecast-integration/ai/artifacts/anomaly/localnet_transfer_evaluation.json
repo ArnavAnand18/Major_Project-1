@@ -1,0 +1,19 @@
+{
+  "version": "localnet-transfer-isolation-forest-v1",
+  "features": [
+    "quantity",
+    "expiry_days_at_transfer"
+  ],
+  "dataset_rows": 50000,
+  "training_rows": 40000,
+  "holdout_rows": 10000,
+  "injected_rows": 2500,
+  "training_sha256": "a5ed86c695c8387f2c9ee4e6440c7c2e6c7ecbfa4e814c503c71e5bdcad49b3c",
+  "medium_cutoff": -0.09417086433087232,
+  "holdout_metrics": {
+    "precision": 0.6074074074074074,
+    "recall": 0.656,
+    "f1": 0.6307692307692307,
+    "average_precision": 0.770939254093224
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "dataset_version": "synthetic-centre-demand-v3",
+  "model_version": "monthly-dose-use-rf-v1",
+  "dataset_seed": 20261126,
+  "model_seed": 20261126,
+  "input_sha256": {
+    "centre_months.csv": "d4cae8db42f571850e332c89abedafaf3faf1908b1653ade9a82644509e0ebf6",
+    "planning_lots.csv": "6c0480b64dada3864a60f6825a29308aad2f4772be03d502e6e68222848aeb48"
+  },
+  "train_rows": 990,
+  "test_rows": 360,
+  "training_centres": 30,
+  "testing_centres": 30,
+  "moving_average_mae": 22.840740740740745,
+  "random_forest_mae": 12.091417308405328,
+  "holdout_start": "2025-11-01",
+  "test_protocol": "One-month-ahead predictions with previous completed months available. The temporal test covers all centres. The separate new-centre test trains on earlier months from the other centres only.",
+  "held_out_centre_ids": [
+    "3146b828-56e9-5ceb-b635-9a3efbdb85ae",
+    "53c567a5-a245-5fec-b6bd-b22cbdee661b",
+    "961a3948-c248-51cf-b7cf-c080229f8f93",
+    "ac24e820-7297-573a-84a5-6a45efc5ade1",
+    "b8bf023c-2f5a-5fc2-a176-42634e95d891",
+    "c6ab0f4b-d182-547b-b538-a48a1bced168"
+  ],
+  "new_centre_evaluation": {
+    "train_rows": 792,
+    "test_rows": 72,
+    "training_centres": 24,
+    "testing_centres": 6,
+    "moving_average_mae": 28.060185185185187,
+    "random_forest_mae": 15.702479451971634
+  },
+  "target": "Simulated doses used; stockouts can suppress observed usage.",
+  "selected_for_demo": "random_forest",
+  "planning_period_start": "2026-11-01",
+  "final_refit_rows": 1350,
+  "planning_assumptions": "Uniform daily expected use, inclusive expiry, immediate hypothetical transfers, simulated stock only. Staff review required.",
+  "recommendation_count": 13
+}

@@ -1,0 +1,12 @@
+{
+  "publisher": "India Data Portal, from Ministry of Health & Family Welfare HMIS",
+  "api": "https://ckandev.indiadataportal.com/api/3/action/datastore_search",
+  "resource_id": "bd560c85-ba92-4364-9e31-7411c93e4989",
+  "source_records_total_sector": 109571,
+  "excluded_invalid_key_records": 0,
+  "ambiguous_subdistrict_month_keys": 4571,
+  "excluded_incomplete_district_months": 12032,
+  "output_district_months": 5961,
+  "districts": 394,
+  "method": "Total sector only. Sum across subdistricts. Keep a district-month only when all subdistricts observed in that district across the extract have one valid count. Keep reported zero counts."
+}

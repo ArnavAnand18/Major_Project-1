@@ -1,0 +1,512 @@
+[
+  {
+    "source_centre_actor_id": "7709df1a-8203-5ecf-8555-cccbc418a7ee",
+    "destination_centre_actor_id": "dca717bd-3d9e-5ddd-99ff-b7c517a4553b",
+    "batch_id": "SIM-V4-0555-stock",
+    "expires_on": "2027-01-10",
+    "quantity": 2,
+    "remaining_shortage_before_proposal": 280,
+    "available_source_surplus_before_proposal": 2,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "28c3b828-2e06-502d-97f2-c58953a61b5c",
+    "destination_centre_actor_id": "dca717bd-3d9e-5ddd-99ff-b7c517a4553b",
+    "batch_id": "SIM-V4-0628-stock",
+    "expires_on": "2027-01-10",
+    "quantity": 38,
+    "remaining_shortage_before_proposal": 278,
+    "available_source_surplus_before_proposal": 38,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "5364bbfe-2eed-58df-b6ce-dee2b163fc2d",
+    "destination_centre_actor_id": "ba756220-9a63-5a5e-a4ad-cd13fe5633fe",
+    "batch_id": "SIM-V4-0696-stock",
+    "expires_on": "2027-01-10",
+    "quantity": 89,
+    "remaining_shortage_before_proposal": 266,
+    "available_source_surplus_before_proposal": 89,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "02dfc615-cd8c-53b2-8cb5-0ca9f4d81522",
+    "destination_centre_actor_id": "c55beb08-012a-5289-aa0d-ef2b3527b4c6",
+    "batch_id": "SIM-V4-0007-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 3,
+    "remaining_shortage_before_proposal": 266,
+    "available_source_surplus_before_proposal": 3,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "76dd67fb-72d4-54fa-a065-fee70a93031b",
+    "destination_centre_actor_id": "c55beb08-012a-5289-aa0d-ef2b3527b4c6",
+    "batch_id": "SIM-V4-0010-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 7,
+    "remaining_shortage_before_proposal": 263,
+    "available_source_surplus_before_proposal": 7,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "2e31f528-0a43-59c2-8cc3-c050214eb269",
+    "destination_centre_actor_id": "c55beb08-012a-5289-aa0d-ef2b3527b4c6",
+    "batch_id": "SIM-V4-0014-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 6,
+    "remaining_shortage_before_proposal": 256,
+    "available_source_surplus_before_proposal": 6,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "5368c91f-d688-5e7b-a595-1d456db2a3b2",
+    "destination_centre_actor_id": "c55beb08-012a-5289-aa0d-ef2b3527b4c6",
+    "batch_id": "SIM-V4-0044-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 5,
+    "remaining_shortage_before_proposal": 250,
+    "available_source_surplus_before_proposal": 5,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "93529c04-b4a9-5473-ac8e-6ed087de4036",
+    "destination_centre_actor_id": "c55beb08-012a-5289-aa0d-ef2b3527b4c6",
+    "batch_id": "SIM-V4-0091-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 2,
+    "remaining_shortage_before_proposal": 245,
+    "available_source_surplus_before_proposal": 2,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "fa31a1b4-48d6-5fa0-9d65-82d58b5aad81",
+    "destination_centre_actor_id": "c55beb08-012a-5289-aa0d-ef2b3527b4c6",
+    "batch_id": "SIM-V4-0110-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 29,
+    "remaining_shortage_before_proposal": 243,
+    "available_source_surplus_before_proposal": 29,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "bee88130-b157-559c-ab71-7c9bda68612a",
+    "destination_centre_actor_id": "1b025bdb-c111-5083-9b28-d1dcca21d88c",
+    "batch_id": "SIM-V4-0118-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 30,
+    "remaining_shortage_before_proposal": 240,
+    "available_source_surplus_before_proposal": 30,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "9830761f-e5f8-5948-86de-63c6757f107f",
+    "destination_centre_actor_id": "dca717bd-3d9e-5ddd-99ff-b7c517a4553b",
+    "batch_id": "SIM-V4-0152-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 40,
+    "remaining_shortage_before_proposal": 240,
+    "available_source_surplus_before_proposal": 40,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "c3d2a886-a6d4-5723-82e3-4abfdcbf2a39",
+    "destination_centre_actor_id": "40ad2a92-e4e5-54ce-89bb-6323504bd38e",
+    "batch_id": "SIM-V4-0183-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 15,
+    "remaining_shortage_before_proposal": 235,
+    "available_source_surplus_before_proposal": 15,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "a8f63d56-60c5-5787-9e80-22ca1d0d6513",
+    "destination_centre_actor_id": "ca95f088-632e-517e-a439-c9dc7e93ea90",
+    "batch_id": "SIM-V4-0192-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 23,
+    "remaining_shortage_before_proposal": 224,
+    "available_source_surplus_before_proposal": 23,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "71fdb65d-7df1-574b-8f76-0c5ac7c03d76",
+    "destination_centre_actor_id": "e296e863-a06d-5d28-929f-3bef845bae56",
+    "batch_id": "SIM-V4-0251-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 14,
+    "remaining_shortage_before_proposal": 224,
+    "available_source_surplus_before_proposal": 14,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "b721715c-ceb8-504c-b568-ae6d722f46af",
+    "destination_centre_actor_id": "40ad2a92-e4e5-54ce-89bb-6323504bd38e",
+    "batch_id": "SIM-V4-0253-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 12,
+    "remaining_shortage_before_proposal": 220,
+    "available_source_surplus_before_proposal": 12,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "24cbe2a0-a7c4-5d07-b08b-f63dfbe0818b",
+    "destination_centre_actor_id": "851a887c-2fd5-510c-b547-1e08f24f7089",
+    "batch_id": "SIM-V4-0278-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 3,
+    "remaining_shortage_before_proposal": 216,
+    "available_source_surplus_before_proposal": 3,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "5440f147-c04f-55a8-95bd-c07d046f9924",
+    "destination_centre_actor_id": "c55beb08-012a-5289-aa0d-ef2b3527b4c6",
+    "batch_id": "SIM-V4-0282-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 120,
+    "remaining_shortage_before_proposal": 214,
+    "available_source_surplus_before_proposal": 120,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "d808e43f-28db-5ac3-b78d-7fe6d83d5000",
+    "destination_centre_actor_id": "851a887c-2fd5-510c-b547-1e08f24f7089",
+    "batch_id": "SIM-V4-0292-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 25,
+    "remaining_shortage_before_proposal": 213,
+    "available_source_surplus_before_proposal": 25,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "20f513ca-3e7e-5b3f-b96b-10f1ab9d4cd5",
+    "destination_centre_actor_id": "c2300172-cf50-5b7c-b0f4-1406a891b32e",
+    "batch_id": "SIM-V4-0304-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 30,
+    "remaining_shortage_before_proposal": 213,
+    "available_source_surplus_before_proposal": 30,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "7d2116e6-d5a2-5f50-976a-69a7b983c488",
+    "destination_centre_actor_id": "52273d43-e2da-5d3c-976d-f261338e29bb",
+    "batch_id": "SIM-V4-0311-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 25,
+    "remaining_shortage_before_proposal": 212,
+    "available_source_surplus_before_proposal": 25,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "4269e8dc-307e-534b-82c2-5d8e37eaaff5",
+    "destination_centre_actor_id": "1b025bdb-c111-5083-9b28-d1dcca21d88c",
+    "batch_id": "SIM-V4-0330-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 3,
+    "remaining_shortage_before_proposal": 210,
+    "available_source_surplus_before_proposal": 3,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "e1651eda-b37e-5991-94aa-86b3db2130fb",
+    "destination_centre_actor_id": "e296e863-a06d-5d28-929f-3bef845bae56",
+    "batch_id": "SIM-V4-0400-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 4,
+    "remaining_shortage_before_proposal": 210,
+    "available_source_surplus_before_proposal": 4,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "01b24cde-4add-511a-a070-433ae23ddf02",
+    "destination_centre_actor_id": "d0c0bb7f-0a49-5d9a-8f97-3a1ee8f55aea",
+    "batch_id": "SIM-V4-0433-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 2,
+    "remaining_shortage_before_proposal": 209,
+    "available_source_surplus_before_proposal": 2,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "c443c0e9-e784-50a7-905c-afa53ba8d238",
+    "destination_centre_actor_id": "40ad2a92-e4e5-54ce-89bb-6323504bd38e",
+    "batch_id": "SIM-V4-0439-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 16,
+    "remaining_shortage_before_proposal": 208,
+    "available_source_surplus_before_proposal": 16,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "b790e1db-e48a-502c-9e52-f1a26f5e26bf",
+    "destination_centre_actor_id": "1b025bdb-c111-5083-9b28-d1dcca21d88c",
+    "batch_id": "SIM-V4-0503-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 28,
+    "remaining_shortage_before_proposal": 207,
+    "available_source_surplus_before_proposal": 28,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "17a94e6e-34a9-52fd-89ef-d2d0768ed078",
+    "destination_centre_actor_id": "d0c0bb7f-0a49-5d9a-8f97-3a1ee8f55aea",
+    "batch_id": "SIM-V4-0547-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 40,
+    "remaining_shortage_before_proposal": 207,
+    "available_source_surplus_before_proposal": 40,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "78afb908-a162-54ad-a505-6d6192991251",
+    "destination_centre_actor_id": "e296e863-a06d-5d28-929f-3bef845bae56",
+    "batch_id": "SIM-V4-0576-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 13,
+    "remaining_shortage_before_proposal": 206,
+    "available_source_surplus_before_proposal": 13,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "13bcb67d-e920-5669-bd66-dd09ac6f3893",
+    "destination_centre_actor_id": "5c30bdee-a662-5e6f-88ae-999ea796fe80",
+    "batch_id": "SIM-V4-0604-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 59,
+    "remaining_shortage_before_proposal": 205,
+    "available_source_surplus_before_proposal": 59,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "f0eacbdd-6543-5b11-8ef3-bf3feca0a0ac",
+    "destination_centre_actor_id": "5e93aa11-c3cd-5eb6-bb68-9d28a6246959",
+    "batch_id": "SIM-V4-0623-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 55,
+    "remaining_shortage_before_proposal": 205,
+    "available_source_surplus_before_proposal": 55,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "575ad879-e628-57e5-94bf-bca39e351843",
+    "destination_centre_actor_id": "42798bab-655e-59e2-b803-d98d3a7f2ced",
+    "batch_id": "SIM-V4-0651-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 8,
+    "remaining_shortage_before_proposal": 202,
+    "available_source_surplus_before_proposal": 8,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "1a614fe1-f53a-5321-bd2d-9af5896e166c",
+    "destination_centre_actor_id": "ca95f088-632e-517e-a439-c9dc7e93ea90",
+    "batch_id": "SIM-V4-0661-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 6,
+    "remaining_shortage_before_proposal": 201,
+    "available_source_surplus_before_proposal": 6,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "31525ac0-0374-50df-995d-75a9ca928934",
+    "destination_centre_actor_id": "79a2380e-26d2-5a64-adaf-3bfbc771fc68",
+    "batch_id": "SIM-V4-0700-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 166,
+    "remaining_shortage_before_proposal": 200,
+    "available_source_surplus_before_proposal": 166,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "0a77ef77-c6a3-5c9b-ba46-46841cf7dd29",
+    "destination_centre_actor_id": "a9d708dd-09fa-5c4c-b860-dffc2fa67c6a",
+    "batch_id": "SIM-V4-0720-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 16,
+    "remaining_shortage_before_proposal": 200,
+    "available_source_surplus_before_proposal": 16,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "4c9a52c1-0faf-536a-871d-f28636a7f862",
+    "destination_centre_actor_id": "dca717bd-3d9e-5ddd-99ff-b7c517a4553b",
+    "batch_id": "SIM-V4-0752-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 17,
+    "remaining_shortage_before_proposal": 200,
+    "available_source_surplus_before_proposal": 17,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "4942daac-678a-5051-b442-6d29ab3cc411",
+    "destination_centre_actor_id": "d7f27736-1569-5866-8534-3765a00b46d5",
+    "batch_id": "SIM-V4-0768-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 1,
+    "remaining_shortage_before_proposal": 197,
+    "available_source_surplus_before_proposal": 1,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "419eddfa-c463-584b-a7de-ce4f82e6d153",
+    "destination_centre_actor_id": "d7f27736-1569-5866-8534-3765a00b46d5",
+    "batch_id": "SIM-V4-0773-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 64,
+    "remaining_shortage_before_proposal": 196,
+    "available_source_surplus_before_proposal": 64,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "b5d4976b-7700-51b9-bb52-407e990468c1",
+    "destination_centre_actor_id": "ca95f088-632e-517e-a439-c9dc7e93ea90",
+    "batch_id": "SIM-V4-0774-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 107,
+    "remaining_shortage_before_proposal": 195,
+    "available_source_surplus_before_proposal": 107,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "b7ebe07c-9f55-575b-9a75-bb0ab0e3e50a",
+    "destination_centre_actor_id": "42798bab-655e-59e2-b803-d98d3a7f2ced",
+    "batch_id": "SIM-V4-0790-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 194,
+    "remaining_shortage_before_proposal": 194,
+    "available_source_surplus_before_proposal": 340,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "b7ebe07c-9f55-575b-9a75-bb0ab0e3e50a",
+    "destination_centre_actor_id": "3dbc8e3e-5e8f-53e5-85cf-6374fa6911f9",
+    "batch_id": "SIM-V4-0790-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 146,
+    "remaining_shortage_before_proposal": 193,
+    "available_source_surplus_before_proposal": 146,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "94204ab2-f297-5077-ab49-7ef696c5ec01",
+    "destination_centre_actor_id": "714b6082-267e-5f82-a059-fc5154027902",
+    "batch_id": "SIM-V4-0823-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 33,
+    "remaining_shortage_before_proposal": 193,
+    "available_source_surplus_before_proposal": 33,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "3d6b2c05-7651-5365-bf6d-a37012cf7671",
+    "destination_centre_actor_id": "e296e863-a06d-5d28-929f-3bef845bae56",
+    "batch_id": "SIM-V4-0887-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 3,
+    "remaining_shortage_before_proposal": 193,
+    "available_source_surplus_before_proposal": 3,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "0a559c1d-e499-53ed-b0ca-ca68c428313c",
+    "destination_centre_actor_id": "40ad2a92-e4e5-54ce-89bb-6323504bd38e",
+    "batch_id": "SIM-V4-0890-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 4,
+    "remaining_shortage_before_proposal": 192,
+    "available_source_surplus_before_proposal": 4,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "a420af02-d925-5f8b-8e63-d572951496f9",
+    "destination_centre_actor_id": "e296e863-a06d-5d28-929f-3bef845bae56",
+    "batch_id": "SIM-V4-0906-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 18,
+    "remaining_shortage_before_proposal": 190,
+    "available_source_surplus_before_proposal": 18,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "34ed1093-e65a-5162-aeba-d9ab77cecaee",
+    "destination_centre_actor_id": "dcd3a4a5-75a9-59b1-ade5-09ebe44aeda1",
+    "batch_id": "SIM-V4-0923-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 1,
+    "remaining_shortage_before_proposal": 189,
+    "available_source_surplus_before_proposal": 1,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "e93e7f9a-70f3-5783-95d1-1201b3a1ff75",
+    "destination_centre_actor_id": "40ad2a92-e4e5-54ce-89bb-6323504bd38e",
+    "batch_id": "SIM-V4-0930-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 77,
+    "remaining_shortage_before_proposal": 188,
+    "available_source_surplus_before_proposal": 77,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "043cfddc-d1cf-5e77-ace2-5cf794641437",
+    "destination_centre_actor_id": "851a887c-2fd5-510c-b547-1e08f24f7089",
+    "batch_id": "SIM-V4-0931-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 8,
+    "remaining_shortage_before_proposal": 188,
+    "available_source_surplus_before_proposal": 8,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "cabae8ac-1e52-5583-b13c-f532c596ecb3",
+    "destination_centre_actor_id": "97357aa3-773a-529c-beab-50987dd8d733",
+    "batch_id": "SIM-V4-0955-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 188,
+    "remaining_shortage_before_proposal": 188,
+    "available_source_surplus_before_proposal": 248,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "cabae8ac-1e52-5583-b13c-f532c596ecb3",
+    "destination_centre_actor_id": "dcd3a4a5-75a9-59b1-ade5-09ebe44aeda1",
+    "batch_id": "SIM-V4-0955-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 60,
+    "remaining_shortage_before_proposal": 188,
+    "available_source_surplus_before_proposal": 60,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "2e557b50-7067-5096-9bb2-4e94764f9339",
+    "destination_centre_actor_id": "08776099-7fcf-5aa6-9d97-88ed80775b8b",
+    "batch_id": "SIM-V4-0957-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 48,
+    "remaining_shortage_before_proposal": 187,
+    "available_source_surplus_before_proposal": 48,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "19a90236-935d-5a5c-a45b-3418670dd712",
+    "destination_centre_actor_id": "52273d43-e2da-5d3c-976d-f261338e29bb",
+    "batch_id": "SIM-V4-0986-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 7,
+    "remaining_shortage_before_proposal": 187,
+    "available_source_surplus_before_proposal": 7,
+    "status": "proposed"
+  },
+  {
+    "source_centre_actor_id": "40c26bbc-e3e1-5bd6-b114-40854db0a9c7",
+    "destination_centre_actor_id": "0e885189-592e-5f2b-97b5-2e123b86a2bc",
+    "batch_id": "SIM-V4-0987-stock",
+    "expires_on": "2027-02-19",
+    "quantity": 1,
+    "remaining_shortage_before_proposal": 185,
+    "available_source_surplus_before_proposal": 1,
+    "status": "proposed"
+  }
+]

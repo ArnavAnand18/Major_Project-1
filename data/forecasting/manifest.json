@@ -1,0 +1,19 @@
+{
+  "dataset_version": "synthetic-centre-demand-v3",
+  "seed": 20261126,
+  "synthetic": true,
+  "centres": 30,
+  "months_per_centre": 48,
+  "held_out_centre_ids": [
+    "3146b828-56e9-5ceb-b635-9a3efbdb85ae",
+    "961a3948-c248-51cf-b7cf-c080229f8f93",
+    "b8bf023c-2f5a-5fc2-a176-42634e95d891",
+    "53c567a5-a245-5fec-b6bd-b22cbdee661b",
+    "ac24e820-7297-573a-84a5-6a45efc5ade1",
+    "c6ab0f4b-d182-547b-b538-a48a1bced168"
+  ],
+  "centre_profiles": "Three volume and seasonal patterns, each represented by ten centres and two held-out centres.",
+  "planning_period_start": "2026-11-01",
+  "historical_incoming_assumption": "Confirmed at month opening and available during that month.",
+  "planning_snapshot": "Standalone synthetic scenario; arrival and expiry are simulated dates."
+}

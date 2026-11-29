@@ -1,0 +1,130 @@
+{
+  "status": "verified",
+  "portableLedgerSha256": "3f408aba289f872c3395cf05bb677abc13c6ed267f69defd93ccf26b78204bc6",
+  "workers": 2,
+  "modeOrder": [
+    "stock",
+    "custom"
+  ],
+  "transactionsPerRun": 400,
+  "conflictPercent": 50,
+  "sharedBatchTransactions": 200,
+  "conflictPairs": 19900,
+  "modes": {
+    "stock": {
+      "workers": 2,
+      "validatorVersion": {
+        "feature-set": 1620780344,
+        "solana-core": "3.1.10"
+      },
+      "confirmed": 400,
+      "finalized": 400,
+      "elapsedMs": 4627.218125000001,
+      "tps": 86.44502791836723,
+      "firstTransactionSlot": 508,
+      "lastTransactionSlot": 516,
+      "scheduler": {
+        "availableSlots": [
+          508,
+          509,
+          510,
+          511,
+          512,
+          513,
+          514,
+          515,
+          516
+        ],
+        "missingSlots": [],
+        "slotScheduleTimeUs": {
+          "508": 22172,
+          "509": 18235,
+          "510": 29754,
+          "511": 31713,
+          "512": 25283,
+          "513": 26724,
+          "514": 18006,
+          "515": 23074,
+          "516": 11650
+        },
+        "totalScheduleTimeUs": 206611,
+        "definition": "Agave scheduler call time on the slots spanning the first through last workload transaction, including idle calls."
+      },
+      "signatureSlots": [
+        508,
+        509,
+        510,
+        511,
+        512,
+        513,
+        514,
+        515,
+        516
+      ],
+      "rawReport": "stock.json"
+    },
+    "custom": {
+      "workers": 2,
+      "validatorVersion": {
+        "feature-set": 1620780344,
+        "solana-core": "3.1.10"
+      },
+      "confirmed": 400,
+      "finalized": 400,
+      "elapsedMs": 4880.6134170000005,
+      "tps": 81.95691111423258,
+      "firstTransactionSlot": 506,
+      "lastTransactionSlot": 514,
+      "scheduler": {
+        "availableSlots": [
+          506,
+          507,
+          508,
+          509,
+          510,
+          511,
+          512,
+          513,
+          514
+        ],
+        "missingSlots": [],
+        "slotScheduleTimeUs": {
+          "506": 22498,
+          "507": 4546,
+          "508": 10433,
+          "509": 19892,
+          "510": 7420,
+          "511": 43476,
+          "512": 98286,
+          "513": 10763,
+          "514": 1232
+        },
+        "totalScheduleTimeUs": 218546,
+        "definition": "Agave scheduler call time on the slots spanning the first through last workload transaction, including idle calls."
+      },
+      "signatureSlots": [
+        506,
+        507,
+        508,
+        509,
+        510,
+        511,
+        512,
+        513,
+        514
+      ],
+      "rawReport": "custom.json"
+    }
+  },
+  "failures": {},
+  "customSpeedup": 0.9480812614419776,
+  "matching": {
+    "signedBytes": true,
+    "validatorVersion": true,
+    "clientBatching": true,
+    "startingState": true,
+    "batchAndInventoryState": true,
+    "checkpointAndVialRecords": true,
+    "signedOutcomes": true
+  }
+}
